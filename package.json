@@ -1,0 +1,1 @@
+{ "name": "macappkit-guides", "private": true, "type": "module", "scripts": { "test": "node tests/pages.test.mjs" } }
