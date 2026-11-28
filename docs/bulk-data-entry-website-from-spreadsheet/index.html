@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Data Entry into a Website from a Spreadsheet</title><meta name="description" content="Typing 500 spreadsheet rows into a website by hand? Compare the options: site import, scripts, and a Chrome extension that fills each row for you."><link rel="canonical" href="https://guides.macappkit.com/bulk-data-entry-website-from-spreadsheet/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bulk data entry into a website from a spreadsheet (Chrome)", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">MacAppKit Guides</a><nav><a class="h" href="/#games">Games</a><a href="/#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>Bulk data entry into a website from a spreadsheet (Chrome)</h1>
+<p>The situation is common: the data lives in Excel or Google Sheets, the destination is a web page with a form, and nobody has given you an API. Here are the realistic ways to get rows in, from least to most effort, and when each makes sense.</p>
+<h2>Option 1: the site's own import</h2>
+<p>Search the product's help centre for "import CSV" or "bulk upload". If it exists, use it: it is built for the job and validates data on the server. Limitations: it may not cover every field, or it may be limited to admins.</p>
+<h2>Option 2: copy and paste, but smarter</h2>
+<p>For fewer than about 30 rows, manual entry with a few habits is fine: keep the sheet in a second window, use <kbd>Tab</kbd> to move between fields, and add a "done" column so you can stop and resume. Beyond that, errors and boredom grow quickly.</p>
+<h2>Option 3: a script</h2>
+<p>If you are comfortable with code, a browser automation library can open the page and fill it for each row. It is flexible and free, but you maintain it: field selectors break when the site changes, and you must handle dropdown widgets, date pickers, retries and logging yourself.</p>
+<h2>Option 4: a form-filling extension</h2>
+<p>Extensions sit in between. You point them at a file and a page and they do the clicking. Fillhand (made by the MacAppKit team) is one of them; the <a href="/form-filler-extensions-compared/">comparison page</a> lists others. Its workflow for a spreadsheet:</p>
+<ol>
+<li>Open the form page in Chrome and open Fillhand's side panel.</li>
+<li>Drop in your .xlsx or .csv file. Columns are matched to fields; correct any mismatch.</li>
+<li>Let it check the data: empty required cells, values not in a dropdown, wrong formats, duplicates, Excel errors. Apply the one-click fixes or skip those rows.</li>
+<li>Test with one or two rows, check the result in the target system.</li>
+<li>Run all rows. Each row ends as ✓ accepted, ✗ refused by the page, or ? to review.</li>
+<li>Re-run only the ✗ rows after fixing them, and export the results to CSV as your record.</li>
+</ol>
+<div class="card app"><img src="/img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Making a big run survive problems</h2>
+<ul>
+<li><b>Interruptions:</b> if Chrome closes or the computer sleeps, Fillhand continues from the exact row. Whatever tool you use, make sure it records progress per row, not only at the end.</li>
+<li><b>Duplicates:</b> before running, sort the sheet by the unique key (email, ID) and remove repeats. Fillhand flags duplicate rows for you.</li>
+<li><b>Hard forms:</b> searchable dropdowns, date pickers, rich-text editors and iframes cause most failures. Test one row that uses each widget before the full run. Fillhand supports React/Vue widgets, those dropdowns, pickers, editors and iframes, but always verify on your own site.</li>
+<li><b>Multi-step flows:</b> record the steps once (clicks, typing, choices, pop-ups, new tabs) and replay them per row.</li>
+</ul>
+<h2>Free limit and price</h2>
+<p>Fillhand's free plan covers 250 rows from files each month. Recording and loops without a file are not limited. Pro: $8.99/month, $69/year or $99 once, with no row limit, sync via your Chrome account, CSV export and schedules. Teams: $4.99 per user per month from 3 users, with shared jobs and admin settings; IT can deploy settings and the licence through Chrome policy. 14-day refund on paid plans.</p>
+<h2>Privacy and limits</h2>
+<p>Your files, jobs and profiles stay in your browser. The free plan sends a random install ID and the number of rows run to count the monthly allowance; file contents, page names and form data do not leave your computer. Use it only for your own data and forms you are allowed to use. It will not solve CAPTCHAs.</p>
+<h2>A realistic time estimate</h2>
+<p>Typing a record by hand into a typical 10-field form takes a couple of minutes including checking, so 300 records is a full working day. With any automation, the time moves to preparation (cleaning the sheet) and verification (checking a sample in the destination). Plan for those two, and the run itself becomes a coffee break.</p>
+<h2>Which option should you pick?</h2>
+<p>Under 30 rows: type it. Site has import: use import. Recurring job, no import, and no developer on hand: an extension. A job that must run unattended on a server: a script or the product's API.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy Spreadsheet Rows into Web Forms Automatically</title><meta name="description" content="Stop re-typing spreadsheet rows into web forms. Learn how to automate it in Chrome: prepare data, map columns, test a row, run, and recover from errors."><link rel="canonical" href="https://guides.macappkit.com/copy-spreadsheet-rows-into-web-forms/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Copy spreadsheet rows into web forms automatically", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">MacAppKit Guides</a><nav><a class="h" href="/#games">Games</a><a href="/#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>Copy spreadsheet rows into web forms automatically</h1>
+<p>Copying a row from a spreadsheet into a web form is easy once and miserable 300 times. The trick is not speed; it is a process that catches bad data before the site does and lets you resume when something fails. This guide gives a process that works with any tool, plus how to do it with Fillhand in Chrome.</p>
+<h2>The five-minute prep that prevents most failures</h2>
+<ol>
+<li><b>Match the form's vocabulary.</b> If the form's "Country" dropdown says "United States", a cell saying "USA" will fail. Use Find &amp; Replace in Excel or Sheets first.</li>
+<li><b>Normalise formats.</b> Dates in one style, phone numbers digits only, money without currency symbols if the field is numeric.</li>
+<li><b>Add a unique key column</b> (email or ID) so you can tell later which rows made it.</li>
+<li><b>Remove duplicates</b> (Excel: Data → Remove Duplicates; Sheets: Data → Data cleanup).</li>
+<li><b>Fix formula errors</b> such as #N/A or #REF! before they get typed into a form.</li>
+</ol>
+<h2>Do the copying with Fillhand</h2>
+<p>Fillhand is a Chrome extension from the MacAppKit team that fills web forms from an Excel or CSV file. Many of the prep steps above are built in: it finds empty required cells, values missing from a dropdown, wrong formats, duplicates and Excel errors, and offers one-click fixes or "skip these rows". It also cleans phone numbers, dates and name capitalisation, and can map values (for example Yes to the word your form expects), split or join columns, and set a fixed value. All changes can be undone and the original file is not touched.</p>
+<div class="card app"><img src="/img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<ol>
+<li>Install Fillhand and open the web form.</li>
+<li>Open the side panel and drop in your file.</li>
+<li>Confirm which column goes to which field.</li>
+<li>Review the data check results and apply fixes.</li>
+<li>Run one row. Open the record in the destination system and confirm it is right.</li>
+<li>Run the rest. Watch the ✓ / ✗ / ? marks. If the page refuses a row, edit that row in the table and re-run only the failed ones.</li>
+</ol>
+<h2>When the form is more than one page</h2>
+<p>Record a job once by clicking and typing through the whole flow (pop-ups and new tabs included). Fillhand replays it for every row of the file. If you often fill the same site, an autofill profile fills that site's form the moment it opens.</p>
+<h2>What if something interrupts the run?</h2>
+<p>Closing Chrome or putting the computer to sleep does not force a restart: open the panel and continue from the row where it stopped. If the site shows a CAPTCHA, Fillhand pauses and notifies you; you solve it yourself and the run continues. Fillhand never solves or bypasses CAPTCHAs, so sites that demand one for every submission will need you present.</p>
+<h2>Pricing in plain numbers</h2>
+<p>Free for 250 rows from files per month. Pro $8.99/month ($69/year or $99 once). Team from $4.99 per user per month for 3+ users ($7.49 per user for 1 to 2 users). Paid plans are handled by Polar, with a 14-day refund. The free plan needs internet access to count rows.</p>
+<h2>Checklist before you press run</h2>
+<ul><li>Header row present, no merged cells.</li><li>Dropdown values match the form's labels exactly.</li><li>Dates and phone numbers in one format.</li><li>Unique key column added; duplicates removed.</li><li>You have run one row and checked it in the destination system.</li><li>You have a backup copy of the file and know where the results will be exported.</li></ul>
+<h2>A note on what not to do</h2>
+<p>Use automation for your own data and for forms you are permitted to use. Check the site's terms; some prohibit automated submissions. Do not use it for spam, bulk applications or to bypass limits.</p>
+<h2>Next</h2>
+<p>See <a href="/form-filler-extensions-compared/">how form filler extensions compare</a> if you want to choose between tools, or the guide on <a href="/autofill-web-form-from-excel-csv/">autofilling a web form from Excel or CSV</a>.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

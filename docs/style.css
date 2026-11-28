@@ -1,0 +1,16 @@
+:root{--bg:#f6f7f2;--card:#fff;--ink:#1d2321;--ink2:#46504c;--mute:#7a8580;--line:#dde2dc;--acc:#2f7d62;--acc2:#e3f1ea;--sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1a201d;--ink:#e9efeb;--ink2:#c2ccc7;--mute:#8d9993;--line:#2a332f;--acc:#5cc39b;--acc2:#1e3a2f}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}header.top .wrap{display:flex;align-items:center;gap:14px;height:56px}
+header.top a.brand{font-weight:750;text-decoration:none;color:var(--ink);letter-spacing:-.01em}header.top nav{margin-left:auto;display:flex;gap:16px}header.top nav a{color:var(--ink2);text-decoration:none;font-size:15px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:40px 0 12px}h2{font-size:24px;line-height:1.25;margin:36px 0 10px}h3{font-size:19px;margin:24px 0 6px}
+p,li{color:var(--ink2)}a{color:var(--acc)}.lede{font-size:19px;color:var(--ink2)}.meta{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.app{display:flex;gap:14px;align-items:center}.app img{width:64px;height:64px;border-radius:15px;flex:none}.app b{display:block;color:var(--ink)}
+.cta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:650;padding:11px 18px;border-radius:999px;margin-top:10px}
+@media (prefers-color-scheme:dark){.cta{color:#0d1a14}}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.grid a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.grid a b{color:var(--ink)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0;color:var(--mute);font-size:14px}
+@media (max-width:420px){header.top nav a.h{display:none}}

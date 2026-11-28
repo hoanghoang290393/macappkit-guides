@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Autofill a Web Form from Excel or CSV</title><meta name="description" content="Step-by-step: fill a web form from an Excel or CSV file row by row in Chrome. Clean the data, map columns, run, and fix failed rows. Free option included."><link rel="canonical" href="https://guides.macappkit.com/autofill-web-form-from-excel-csv/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to autofill a web form from an Excel or CSV file", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">MacAppKit Guides</a><nav><a class="h" href="/#games">Games</a><a href="/#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to autofill a web form from an Excel or CSV file</h1>
+<p>You have a spreadsheet with 200 rows and a web form that accepts one record at a time. Chrome's built-in autofill will not help: it fills saved addresses, cards and passwords, not rows from your file (Google's own help page lists exactly those three: <i>support.google.com/chrome/answer/142893</i>). This guide shows the options in the order you should try them, then a full walkthrough of the extension route.</p>
+<h2>Step 0: check whether the site can import the file itself</h2>
+<p>Before automating anything, look for an "Import", "Upload CSV" or "Bulk add" button in the site's admin area or its help pages. CRMs, shop admins and HR tools often have one. If it exists, it is faster and safer than filling a form 200 times. Download their template, paste your columns into it, upload. If the site has no import (or the import cannot set the fields you need), continue.</p>
+<h2>Step 1: get the spreadsheet ready</h2>
+<ul>
+<li>One record per row, one header row on top. Delete merged cells and blank spacer rows.</li>
+<li>Save a copy as <b>.csv</b> (UTF-8) or keep it as <b>.xlsx</b>. Work on a copy, never on your only original.</li>
+<li>Make values match what the form accepts. If a dropdown contains "Yes / No", the cell must say Yes or No, not "Y". Dates, phone numbers and money are the usual troublemakers.</li>
+</ul>
+<h2>Step 2: install the extension and open the form</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team. Install it from the Chrome Web Store (link below), then open the page that contains the form you are allowed to use. Fillhand works from a side panel, so it stays open next to the page.</p>
+<div class="card app"><img src="/img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Step 3: drop in the file and match columns</h2>
+<p>Drop your Excel or CSV file into the side panel. Fillhand matches each column to a field on the page; check each pairing and change any that are wrong. The original file is never modified.</p>
+<h2>Step 4: check the data before the run</h2>
+<p>Fillhand scans the rows for problems that would make the site reject them: empty required cells, values that are not in a dropdown, wrong formats, duplicate rows and Excel error values. Each problem has a one-click fix, or you can skip those rows. It can also tidy common mess (phone numbers, dates in mixed styles, name capitalisation) and convert values, for example mapping "Yes" to the word your form expects. Every change can be undone.</p>
+<h2>Step 5: run a small test first</h2>
+<p>Run the first row or two and look at the result on the site. Only when the record looks right in the system, run the rest. Fillhand fills and submits row after row, and marks each row: ✓ went in, ✗ the page refused it, ? needs a look. No row is sent twice.</p>
+<h2>Step 6: handle what goes wrong</h2>
+<ul>
+<li><b>Failed rows:</b> fix them in the table and re-run only those rows. You can export the results to CSV.</li>
+<li><b>Chrome closed or the computer slept:</b> open the panel and continue from the exact row.</li>
+<li><b>CAPTCHA:</b> Fillhand pauses and notifies you. You solve it; the run continues. Fillhand does not solve or bypass CAPTCHAs.</li>
+<li><b>Multi-step forms or pop-ups:</b> record your clicks and typing once, then replay them for every row.</li>
+</ul>
+<h2>What it costs</h2>
+<p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar and have a 14-day refund. If your file has fewer than 250 rows a month you may never need to pay.</p>
+<h2>Common problems and quick fixes</h2>
+<ul><li><b>Every row fails on the same field:</b> that column is mapped to the wrong field or the format is off; fix the mapping or format and re-run only the failed rows.</li><li><b>Dropdown value not found:</b> use the data check to see which values are missing, then map them (for example Yes to the exact label the form uses).</li><li><b>Excel shows dates as numbers:</b> convert the column's date format in the data step instead of editing the file.</li><li><b>The form changes after the first submit:</b> record the full flow as a job so every step is replayed for each row.</li></ul>
+<h2>Use it responsibly</h2>
+<p>Only enter your own data into forms you are authorised to use, and respect each site's terms. Fillhand is meant for data entry, not for mass submissions or getting around a site's protections.</p>
+<h2>Related guides</h2>
+<p><a href="/bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="/form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

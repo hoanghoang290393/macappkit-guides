@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form Filler Chrome Extensions Compared (2026)</title><meta name="description" content="Fair comparison of ways to fill web forms from a spreadsheet: Chrome autofill, UI.Vision RPA, iMacros and Fillhand. Strengths, limits, when to pick each."><link rel="canonical" href="https://guides.macappkit.com/form-filler-extensions-compared/">
+<link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Form filler extensions compared: which one fits your job?", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">MacAppKit Guides</a><nav><a class="h" href="/#games">Games</a><a href="/#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>Form filler extensions compared: which one fits your job?</h1>
+<p>"Form filler" covers two different jobs. One is filling <i>your own details</i> (name, address, card) into checkouts. The other is entering <i>many records from a spreadsheet</i>. Tools are usually good at only one. Below is a fair look at four options for the second job. Disclosure: Fillhand is made by the MacAppKit team, who publish this site. Features of other tools can change, so verify on their pages before deciding.</p>
+<h2>At a glance</h2>
+<table>
+<tr><th>Tool</th><th>Best at</th><th>Watch out for</th><th>Cost</th></tr>
+<tr><td>Chrome built-in autofill</td><td>Your own addresses, cards, passwords</td><td>Not a spreadsheet tool</td><td>Free</td></tr>
+<tr><td>UI.Vision RPA</td><td>Flexible automation, CSV-driven tests, open source</td><td>You build macros; learning curve</td><td>Free extension; paid PRO/Enterprise tiers</td></tr>
+<tr><td>iMacros</td><td>Scripted recording and replay</td><td>Verify it is maintained for current Chrome</td><td>Check vendor</td></tr>
+<tr><td>Fillhand</td><td>Excel/CSV rows into forms with data checking and resume</td><td>Newer; free plan limited to 250 rows/month</td><td>Free; Pro $8.99/month</td></tr>
+</table>
+<h2>Chrome's built-in autofill</h2>
+<p><b>Strength:</b> zero install, fills saved addresses, payment details and passwords. <b>Limit:</b> Google's help page describes saved addresses, payment info and passwords; it does not describe importing rows from a spreadsheet. Fine for your own checkout, wrong tool for 200 records. Source: support.google.com/chrome/answer/142893.</p>
+<h2>UI.Vision RPA</h2>
+<p><b>Strength:</b> describes itself as a free and open-source RPA tool, with a free one-click install for Chrome, Edge and Firefox, and lists CSV import for data-driven runs (source: ui.vision/rpa). Powerful when you want logic, loops and desktop automation beyond forms; paid "PRO &amp; Enterprise" tiers exist. <b>Limit:</b> it is a general automation tool, so you design the macro and the data loop yourself, and it has more concepts to learn than a single-purpose form filler.</p>
+<h2>iMacros</h2>
+<p><b>Strength:</b> long-established record-and-replay tool with a scripting language that can read data from CSV files and loop over rows. <b>Limit:</b> its documentation site now redirects to Progress's community pages, and browser-extension support has changed over the years, so confirm it works with your current Chrome version and what it costs before building on it. We could not verify current details, so we make no claim beyond that.</p>
+<h2>Fillhand</h2>
+<p><b>Strength:</b> built for the spreadsheet-to-form job. Drop in an Excel or CSV file, match columns, check the data (empty required cells, invalid dropdown values, formats, duplicates, Excel errors), run row by row, see ✓ / ✗ / ? per row, re-run only failures, and continue from the exact row if Chrome closes. It also records multi-step flows and replays them per row, and offers team features such as shared jobs and Chrome-policy deployment. <b>Limit:</b> it is a newer product; the free plan allows 250 rows from files per month and needs internet to count them; it never solves CAPTCHAs; Pro costs $8.99/month, $69/year or $99 once; Team from $4.99 per user per month.</p>
+<div class="card app"><img src="/img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>How to choose</h2>
+<ul>
+<li><b>Filling your own details:</b> use Chrome's autofill.</li>
+<li><b>Developer or tester wanting full control, or a bigger RPA toolkit:</b> try UI.Vision RPA first; it costs nothing to evaluate.</li>
+<li><b>Existing iMacros scripts:</b> keep them if they still run.</li>
+<li><b>Non-technical person with a spreadsheet and a form, who wants data checks and recovery built in:</b> try Fillhand's free plan on a small file.</li>
+<li><b>The site offers CSV import:</b> use that and skip all of the above.</li>
+</ul>
+<h2>A quick test for any tool</h2>
+<p>Make a 10-row file with deliberately bad rows: an empty required cell, a value not in a dropdown, a duplicate. A good tool tells you before submitting, marks which rows failed, and lets you resume. If it silently submits everything, keep looking.</p>
+<p>See also: <a href="/autofill-web-form-from-excel-csv/">how to autofill a web form from Excel or CSV</a>.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>
