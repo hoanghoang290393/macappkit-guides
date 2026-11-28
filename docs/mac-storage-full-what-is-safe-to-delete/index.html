@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac Storage Full: What Is Safe to Delete (and What Is Not)</title><meta name="description" content="Your Mac says storage is almost full. What is safe to delete, what to leave alone, how to check with built-in tools, and where Sweepvault can help."><link rel="canonical" href="https://guides.macappkit.com/mac-storage-full-what-is-safe-to-delete/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mac storage full: what is safe to delete, and what to leave alone", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>Mac storage full: what is safe to delete, and what to leave alone</h1>
+<p class="lede">A "disk almost full" warning makes people delete things in a hurry. The safe approach is slower but short: find out what is big, delete the things that rebuild themselves, and look twice at everything else.</p>
+<p>Disclosure: Sweepvault is made by the MacAppKit team, who publish this site, so weigh our view accordingly.</p>
+<h2>Step 1: see what is actually taking the space</h2>
+<p>Open <b>Apple menu &gt; System Settings &gt; General &gt; Storage</b>. macOS shows a bar split into Applications, Documents, Photos, System Data and so on, plus a few recommendations (store files in iCloud, empty the Trash automatically, reduce clutter). Click the (i) next to a category to see its biggest items. Note that "free" space on a Mac often includes purgeable space, which macOS clears by itself when something needs room, so the number can look better than it is.</p>
+<p>For a more precise view, Terminal can list your biggest folders. This only reads, it deletes nothing:</p>
+<p><code>du -h -d 1 ~ 2&gt;/dev/null | sort -h | tail -15</code></p>
+<h2>What is generally safe to delete</h2>
+<ul>
+<li><b>The Trash.</b> Obvious, but people forget it. Anything in the Trash still uses space.</li>
+<li><b>Installers.</b> Old .dmg, .pkg and .xip files in Downloads. The app inside is already installed; you can download the installer again if needed.</li>
+<li><b>Caches.</b> The folders under <code>~/Library/Caches</code> hold data apps rebuild on their own. Apps may start a little slower once, and that is the only cost. Delete the cache folder of one app at a time, and quit that app first.</li>
+<li><b>Old iPhone or iPad backups and software updates</b> you no longer need, under <code>~/Library/Application Support/MobileSync/Backup</code>. Only if you are sure the device is backed up elsewhere.</li>
+<li><b>Mail attachment copies.</b> Mail keeps copies of attachments you opened; the originals remain in your mailbox.</li>
+</ul>
+<h2>What to be careful with</h2>
+<ul>
+<li><b>Anything in your Documents, Desktop, Photos library or iCloud Drive folder.</b> Do not clean these with a tool you do not fully trust. Never delete files inside a <code>.photoslibrary</code> package by hand.</li>
+<li><b>System folders</b> such as /System and /Library, and the contents of <code>~/Library/Application Support</code> beyond caches. Those hold settings, databases and licences.</li>
+<li><b>Old downloads.</b> A six-month-old PDF may be your only copy of an invoice. Look before deleting.</li>
+<li><b>Anything you cannot name.</b> If you do not know what a folder is, searching its name takes a minute and is cheaper than a restore.</li>
+</ul>
+<h2>Doing the cleanup with Sweepvault</h2>
+<p>Sweepvault is a Mac cleaner built around the list above. It is not a replacement for knowing what is on your disk, but it saves you the digging.</p>
+<ol>
+<li>Open the app and press the large round Smart Scan button. It scans categories such as user caches, logs, browser and web-app caches, old installers, old downloads, Mail downloads, iOS backups and the Trash. Nothing is removed during the scan.</li>
+<li>Open <b>Cleanup</b>. Each item shows its size and a label: certainly safe, or worth reviewing. Only the safe ones are pre-selected. Items such as old downloads, installers and device backups are marked for review, so you decide.</li>
+<li>Read the short explanation for each category, then press Clean. Rebuildable caches are deleted, because apps recreate them. Personal files go into a 30-day undo vault on the same disk, and you can put them back from the Recovery tab.</li>
+<li>Open <b>Space</b> for a map of what takes room, plus a finder for large and duplicate files (duplicates are matched by content hash, not by name).</li>
+</ol>
+<div class="card app"><img src="../img/sweepvault.png" alt="" width="64" height="64"><div><b>Sweepvault</b><span class="meta">Honest Mac cleaner with preview and 30-day undo</span><br><a class="cta" href="https://macappkit.com/sweepvault/">See Sweepvault</a> <a class="cta" href="https://download.macappkit.com/sweepvault/Sweepvault.dmg">Download the DMG</a></div></div>
+<h2>Limits to know about</h2>
+<ul>
+<li>Sweepvault will not touch macOS system files, Keychains, iCloud Drive or Photos libraries, and it skips an app's caches while that app is open.</li>
+<li>It cannot make your files smaller. If your Photos library or a virtual machine is 200 GB, the fix is archiving or moving it, not cleaning.</li>
+<li>Savings vary a lot. A Mac with development tools may recover tens of gigabytes; a lightly used laptop may recover little. The scan shows real numbers before you decide.</li>
+<li>The undo vault itself uses disk space until its 30 days (adjustable) pass.</li>
+</ul>
+<h2>If it is still full</h2>
+<p>Move big media to an external drive, turn on Optimise Mac Storage in iCloud settings if you already use iCloud, and uninstall apps you have not opened in a year. Our guide on <a href="../free-up-space-on-mac-without-deleting-important-files/">freeing space without deleting important files</a> covers the same ground from the "I do not want to lose anything" angle.</p>
+<p class="meta">Sweepvault facts, as listed on its page: macOS 14 Sonoma or later, Apple silicon and Intel, no account. Cleaning, the 30-day undo vault, the large and duplicate file finder, the space map and clean uninstall are free. Pro adds file recovery and Time Machine search: $12.99 a year or $29.99 once for up to 3 Macs, with a 7-day trial in the app; purchases are final.</p>
+
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

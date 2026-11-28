@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter Spreadsheet Data into a Government Portal</title><meta name="description" content="Entering the same kind of record into a tax, customs or insurance web portal? How to do it from a spreadsheet safely, and what to check first."><link rel="canonical" href="https://guides.macappkit.com/enter-data-into-government-or-insurance-portal-from-spreadsheet/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to enter spreadsheet data into a government or insurance web portal","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to enter spreadsheet data into a government or insurance web portal</h1>
+<p>Accountants, brokers, small importers and clinic administrators often keep records in Excel and then re-type them into an official web portal: a tax authority's e-filing site, a customs declaration screen, an insurer's claims or enrolment form. The portal accepts one record per form, the deadline is fixed, and a typo can mean a rejected filing. This guide explains how to reduce the typing, and the checks you should keep.</p>
+<h2>Check the official route first</h2>
+<ul><li><b>Does the portal offer file upload?</b> Many tax, payroll and customs systems accept a specific XML, CSV or Excel format. If yours does, that is the supported route, and it is almost always better than automating screens.</li>
+<li><b>Is there an API or accredited software?</b> Some authorities require certified software for large filers. Check before you automate.</li>
+<li><b>Read the portal's terms of use.</b> Some forbid automated access. If they do, do not automate; ask the authority about bulk options.</li></ul>
+<p>If the portal has only a one-record-at-a-time form and its terms allow you to enter your own data with tools of your choice, a form filler is a reasonable way to save typing.</p>
+<h2>How Fillhand fits</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team. It fills a web form from the rows of an Excel or CSV file inside your own browser. You stay logged in the way you normally log in; Fillhand never asks for or stores your password, and your spreadsheet stays in your browser. The free plan sends only a random install ID and a row count to count the free allowance; file contents, page names and form data never leave your computer.</p>
+<ol><li>Install the extension and log in to the portal yourself, including any two-step code. Open the page with the entry form.</li>
+<li>Open the side panel and drop your file in. Keep one record per row.</li>
+<li>Confirm the pairing of columns with fields. For formal forms, read every pairing: identifiers, amounts and dates are exactly the fields where a wrong match hurts.</li>
+<li>Use the data check and conversions. Dates often need a specific format (day/month/year versus year-month-day), and Fillhand can change the date and number format without editing your file. Money written with symbols or words can be cleaned there too.</li>
+<li>Run one row and compare the result on the portal with your spreadsheet, field by field.</li>
+<li>If the portal has a final "submit for approval" step, you can keep that step manual: fill the rows into drafts and review them in the portal before submitting.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Limits you should know about</h2>
+<ul><li><b>Responsibility stays with you.</b> The extension types what is in your file. It does not understand tax law, tariff codes or policy rules. Verify the output.</li>
+<li><b>CAPTCHAs and timeouts.</b> Fillhand does not solve CAPTCHAs; it pauses and notifies you. If the portal logs you out after a few minutes, long runs will stop and you will need to log in and continue from the exact row.</li>
+<li><b>Portals built with unusual technology</b> (embedded plugins, canvas-based screens, pop-up windows that block scripts) may not accept filled values. A test row will show this immediately.</li>
+<li><b>Sensitive data.</b> Insurance and health data are regulated. Make sure your organisation's rules allow you to use a browser extension with that data; Teams can have IT deploy settings with Chrome policy, including turning off sync and export.</li>
+<li>Test portals or sandbox environments, where they exist, are the right place to rehearse a big batch.</li></ul>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="../autofill-web-form-from-excel-csv/">How to autofill a web form from Excel or CSV</a> · <a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

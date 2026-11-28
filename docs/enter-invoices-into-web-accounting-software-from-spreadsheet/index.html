@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter Invoices into Web Accounting from Excel</title><meta name="description" content="Typing invoices from a spreadsheet into web accounting software? Fill the invoice form from each row, check dates and amounts, retry failed rows."><link rel="canonical" href="https://guides.macappkit.com/enter-invoices-into-web-accounting-software-from-spreadsheet/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to enter invoices into web accounting software from a spreadsheet","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to enter invoices into web accounting software from a spreadsheet</h1>
+<p>Many small businesses record sales or supplier bills in Excel and then have to get them into a web accounting package: one invoice form per bill, with contact, date, due date, line description, amount and tax rate. Month-end becomes a typing marathon. Here are the realistic options and where a form filler helps.</p>
+<h2>Options</h2>
+<ul><li><b>Built-in import.</b> Many accounting tools import invoices or bills from CSV, often with a template. Use it if it exists and covers your fields: it is the safest route, and it can also handle lines and tax codes properly.</li>
+<li><b>Bank feeds or e-invoicing integrations</b> if your invoices originate somewhere else.</li>
+<li><b>Bookkeeper or data-entry service.</b> Fine, but you pay per batch and still need to check their work.</li>
+<li><b>Fill the invoice form from the spreadsheet.</b> For tools whose import is missing, limited to a higher plan, or unable to set a needed field.</li></ul>
+<h2>Shape your spreadsheet like the form</h2>
+<ul><li>One invoice per row works for simple invoices (one line each). Invoices with several lines are harder: either enter one row per invoice with the line total, or treat each line as a separate run of a recorded job. Keep it simple at first.</li>
+<li>Dates in the format the form expects, amounts as plain numbers, customer names exactly as they appear in your contacts list (the form probably has a search or dropdown for this).</li>
+<li>A tax rate or category column that matches the labels in the software.</li></ul>
+<h2>With Fillhand, step by step</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team that fills web forms from Excel or CSV rows.</p>
+<ol><li>Install it, log in to your accounting tool and open "New invoice" (or "New bill").</li>
+<li>Drop your file into the Fillhand panel and check the pairing: Customer, Date, Due date, Description, Amount, Tax.</li>
+<li>Run the data check. It finds empty required cells, customers that do not exist in the dropdown, duplicate rows and Excel errors. It can convert date formats and numbers, and map values (for example your "Paid in cash" to the software's payment-method label).</li>
+<li>Where the form uses a searchable dropdown for customers, Fillhand types in the search box and picks the option. If two options match equally, it stops and asks rather than guessing. That is a safeguard you want in accounting.</li>
+<li>Run a single invoice. Open it in the accounting tool and compare total, tax and date against your sheet.</li>
+<li>Run the rest. Save the results export as a record of what was entered, so you can reconcile later.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Limits you should know about</h2>
+<ul><li><b>Not an accounting engine.</b> Fillhand does not calculate tax or check your books. It types the values you gave it.</li>
+<li><b>Multi-line invoices</b> need a recorded job and some patience; if you regularly have many lines per invoice, the software's import is probably the better path.</li>
+<li><b>Duplicates.</b> Fillhand does not send the same row twice in a run, but if you re-run a file you already entered last week, the accounting tool will happily create second copies. Keep track of what you have entered; the results export helps.</li>
+<li><b>Locked periods and approvals.</b> If the software refuses an invoice because the period is closed, the row is marked ✗ with the page's message.</li>
+<li>Adding the invoice does not send it to the customer or file anything; that remains a separate step in the tool.</li>
+<li>CAPTCHAs are not solved, and Google Sheets must be downloaded as .xlsx or .csv first.</li></ul>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a> · <a href="../autofill-web-form-from-excel-csv/">How to autofill a web form from Excel or CSV</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

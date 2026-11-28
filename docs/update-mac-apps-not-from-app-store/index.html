@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update Mac Apps Installed Outside the App Store</title><meta name="description" content="How to keep Mac apps from websites and Homebrew updated: Sparkle updaters, manual checks and tools that watch many sources at once."><link rel="canonical" href="https://guides.macappkit.com/update-mac-apps-not-from-app-store/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to update Mac apps you did not get from the App Store", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to update Mac apps you did not get from the App Store</h1>
+
+<p>Apps you downloaded from a website or installed with Homebrew are not covered by the App Store's Updates tab. They update in one of three ways, or not at all. Disclosure: Uptend is made by the MacAppKit team, who publish this site. Other tools change, so check their pages before you decide.</p>
+<h2>How non-App Store apps update</h2>
+<ul>
+<li><b>Built-in updater.</b> Many use Sparkle, a widely used open-source update framework. Open the app and choose Check for Updates.</li>
+<li><b>Their own custom updater.</b> Large apps like browsers and editors update themselves, often in the background.</li>
+<li><b>Nothing.</b> You re-download the installer from the developer's site.</li>
+</ul>
+<h2>What is already free</h2>
+<ol>
+<li>Turn on automatic checking in each app's settings when it offers one.</li>
+<li>Use Homebrew for casks: <code>brew outdated --cask</code>, then <code>brew upgrade --cask</code>. Apps you did not install with Homebrew do not appear.</li>
+<li>Try Latest, an open-source updater that covers App Store and Sparkle apps (github.com/mangerlahn/Latest).</li>
+</ol>
+<h2>Using Uptend for them</h2>
+<p>Uptend's pitch is that it is not limited to the App Store. Its site says it watches apps you downloaded directly, installed with Homebrew or got from the App Store, each by its own release feed.</p>
+<ol>
+<li>Install Uptend from the DMG and click Scan for Updates.</li>
+<li>Look at the Outdated list. Direct-download apps appear next to the Homebrew and App Store ones.</li>
+<li>In Pro, Update installs from a downloaded zip or disk image and keeps the old version for a week. In free, use Open Page to jump to the developer's download.</li>
+<li>Use Ignored to silence apps you purposely keep on an older version.</li>
+<li>Moving to a new Mac later? Pro can export your app list and reinstall from Homebrew, the App Store and developers' pages.</li>
+</ol>
+<h2>The real limits</h2>
+<ul>
+<li>Coverage depends on what each developer publishes. On the developer's test Mac, some apps were tracked only through their own feed and a few were homemade apps with nothing to track.</li>
+<li>Installing replaces the app file, so save your work and expect running apps to quit and relaunch.</li>
+<li>Apps that ship only as an installer package rather than a plain app may need manual steps.</li>
+<li>Uptend is distributed outside the Mac App Store because sandbox rules would stop it updating other apps. It is signed and notarized by Apple.</li>
+<li>Pro: $9.99/year, 4 Macs, 7-day free trial, cancel any time.</li>
+</ul>
+<h2>Safety note</h2>
+<p>Only update from sources you trust. A real updater verifies where files come from; if you ever download an installer by hand, get it from the developer's own site, not a search ad. Related: <a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a>.</p>
+
+<div class="card app"><img src="../img/uptend.png" alt="" width="64" height="64"><div><b>Uptend: keep every Mac app up to date</b><span class="meta">Mac app made by the MacAppKit team. Free scanning and alerts; Pro $9.99/year for 4 Macs, 7-day free trial.</span><br><a class="cta" href="https://macappkit.com/uptend/">See Uptend (macappkit.com)</a> &nbsp; <a href="https://download.macappkit.com/uptend/Uptend.dmg">Direct DMG download</a></div></div>
+<h2>Related guides</h2><ul><li><a href="../macupdater-alternative-mac/">MacUpdater alternative</a></li><li><a href="../update-all-mac-apps-at-once/">Update all Mac apps at once</a></li><li><a href="../mac-apps-not-updating-outdated/">Apps not updating on Mac</a></li><li><a href="../check-apps-compatible-new-macos/">Check app compatibility with a new macOS</a></li><li><a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a></li></ul>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

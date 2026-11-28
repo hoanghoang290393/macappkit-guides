@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill a Web Form Many Times from a Spreadsheet</title><meta name="description" content="Registering 100 attendees on a web form one at a time? Fill the same form from each spreadsheet row, test one first, and retry only failed rows."><link rel="canonical" href="https://guides.macappkit.com/fill-same-web-form-many-times-from-spreadsheet/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to fill the same web form many times from a spreadsheet","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to fill the same web form many times from a spreadsheet</h1>
+<p>An organiser has a list of 120 attendees and a registration page that takes one person per submission. A school office has class lists and an online enrolment form. A team has to log the same kind of report again and again. In each case the work is the same form, filled again and again, with different data each time.</p>
+<h2>What this is for, and what it is not for</h2>
+<p>This guide is about entering your own, real data into forms you are allowed to use: registering people who asked you to register them, logging records you own, submitting your own reports. It is not about flooding a public survey, faking responses or getting around a site's protections. Many sites forbid automated submissions in their terms, and Fillhand does not solve CAPTCHAs. Read the terms of the form you are using.</p>
+<h2>Options before you automate</h2>
+<ul><li><b>Check for a bulk option.</b> Event tools and school systems often accept a CSV or have a "register multiple people" page.</li>
+<li><b>Ask the form's owner</b> to send you the link to a bulk or group submission method.</li>
+<li><b>Use the form's own "submit another response" link.</b> Fine for a handful of rows.</li>
+<li><b>Fill it by hand with copy and paste.</b> Reliable but slow, and every cell is another chance for a slip.</li></ul>
+<h2>Do it with Fillhand</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team. It reads an Excel or CSV file and fills the page's form once per row.</p>
+<ol><li>Put one person (or record) per row, with a header row naming each column.</li>
+<li>Open the registration page and open the Fillhand panel. Drop the file in.</li>
+<li>Check which column goes to which field. Choice fields (radio buttons, checkboxes, dropdowns, including the custom-drawn ones used by Google Forms and many modern sites) are filled from the cell value, so a cell must hold the option's visible text. Checkbox columns accept values like yes / no.</li>
+<li>Use the data check to catch empty required answers, options that do not exist and duplicate rows before anything is sent.</li>
+<li>Run one row and check the confirmation the site shows. Fillhand reads the page's reply after each submit: a "thank you" counts as done; a rejection or an error message marks the row ✗ rather than pretending it worked.</li>
+<li>Run the rest. Fillhand goes back to a fresh form for each row and never sends a row twice.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Multi-step forms</h2>
+<p>If the form spans several pages, or opens a pop-up, record your own clicks and typing once on the first row and Fillhand replays them for each row, replacing the values with the cell contents. This takes a little longer to set up, and is also the way to handle forms that do something unusual after submission.</p>
+<h2>Limits you should know about</h2>
+<ul><li>CAPTCHAs: Fillhand will pause and notify you; you solve it, and the run continues. It will not bypass one.</li>
+<li>Some sites rate-limit or block rapid submissions. If a site starts refusing rows, stop and ask the owner rather than trying to push through.</li>
+<li>Fillhand cannot tell whether a site quietly rejected a row without saying so. The first-row test and a final spot check in the site's records are your safeguard.</li>
+<li>Pages that load slowly may produce a "?" instead of ✓: Fillhand prefers saying it is unsure to claiming success. Check those rows by hand.</li>
+<li>Forms that require a different login or one-time code per submission are not a fit.</li></ul>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../autofill-web-form-from-excel-csv/">How to autofill a web form from Excel or CSV</a> · <a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move Data Between Two Web Apps Without Coding</title><meta name="description" content="No integration between two web apps? Export a CSV from the first and fill the second app's form from it, with data checks and a safe retry for failed rows."><link rel="canonical" href="https://guides.macappkit.com/move-data-between-two-web-apps-without-integration/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to move data between two web apps when there is no integration","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to move data between two web apps when there is no integration</h1>
+<p>You keep customers in one web app and need them in another. Or you are switching tools and the new one has no importer for the old one's format. Zapier-style connectors do not exist for either, or they cost more than the job is worth. This guide covers the manual-but-automated route: export, tidy, fill.</p>
+<h2>Start with what the apps already offer</h2>
+<ul><li><b>Export from the source.</b> Nearly every web app can export CSV or Excel somewhere: reports, "Export" buttons, backup screens.</li>
+<li><b>Import to the target.</b> If the target app can import that CSV (possibly after changing column names to its template), use it.</li>
+<li><b>Native integrations and connector tools.</b> Worth checking, but pay attention to pricing and what they actually sync.</li>
+<li><b>API scripts</b> if you or a colleague can write them.</li></ul>
+<p>If the target's only entry door is its own web form, you can still avoid retyping: the export is your spreadsheet, and a form filler does the entering.</p>
+<h2>The workflow</h2>
+<ol><li><b>Export</b> the records from app A as CSV or Excel.</li>
+<li><b>Reshape</b> columns to what app B asks for. Column names do not have to match exactly: Fillhand matches columns to fields by their labels and lets you correct pairs. You can split or join columns (full name into first and last), set a fixed value for all rows, and convert date and number formats inside the panel without editing the file.</li>
+<li><b>Open app B's "add" form</b> in Chrome and log in as usual.</li>
+<li><b>Drop the file in the Fillhand panel.</b> Fillhand is a Chrome extension made by the MacAppKit team.</li>
+<li><b>Map values</b> where the two apps use different words, for example "Active" in app A is "Open" in app B. Fillhand's data check lists values that are missing from the target's dropdowns, so you see them before the run, not after.</li>
+<li><b>Run one row</b>, open the new record in app B, compare it against app A.</li>
+<li><b>Run the rest.</b> Rows are marked ✓, ✗ or ?. Fix ✗ rows in the table and re-run only those.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>When the target form has several steps</h2>
+<p>Record your clicks and typing once for the first record, using the Fillhand recorder, and it replays them for every row, substituting each row's values. This handles wizards, pop-ups, and forms that open in a new tab. It takes longer to set up than a single page form, so only do it when you need to.</p>
+<h2>Limits you should know about</h2>
+<ul><li><b>One direction, via a file.</b> This is a copy, not a sync. Changes made later in app A do not reach app B. For ongoing two-way sync, use a real integration.</li>
+<li><b>Relations and attachments.</b> Links between records (a contact belonging to a company) and files attached to records depend on what the form offers. Uploading a file per row is supported in Fillhand 2.0, but test it on two rows first.</li>
+<li><b>IDs and history.</b> The new app assigns its own IDs, creation dates and activity history. Copies made through a form carry none of the old ones.</li>
+<li><b>Speed.</b> In the project's own test a simple row took under a second, but real sites vary. A few hundred rows is an easy job; very large migrations belong with a proper import tool.</li>
+<li>No CAPTCHA solving, and no direct Google Sheets connection (download the sheet as .xlsx or .csv).</li></ul>
+<p>Only move data you are entitled to move, and check both apps' terms.</p>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

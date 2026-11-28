@@ -19,8 +19,8 @@ for (const [row, [path, want, eng]] of Object.entries(ROWS)) {
 }
 if (!only || only === "D06") {
   const p = await bc.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(BASE, { waitUntil: "networkidle" });
-  const g = await p.locator("#games + .grid a").count(), t = await p.locator("#tools + .grid a").count();
-  await p.screenshot({ path: `${OUT}/D06.png`, fullPage: true }); const ok = g + t === 13 && g > 0 && t > 0; if (!ok) fail++;
-  console.log("D06", ok ? "OK" : "FAIL", "games", g, "tools", t);
+  const g = await p.locator("#games + .grid a").count(), t = await p.locator("#tools + .grid a").count() + await p.locator("#mac + .grid a").count(); const N = (await (await fetch(BASE + "sitemap.xml")).text()).split("<loc>").length - 2;
+  await p.screenshot({ path: `${OUT}/D06.png`, fullPage: true }); const ok = g > 0 && t > 0 && g + t >= 13 && N >= g + t; if (!ok) fail++;
+  console.log("D06", ok ? "OK" : "FAIL", "games", g, "tools+mac", t, "sitemap", N);
 }
 await bc.close(); await bw.close(); process.exit(fail ? 1 : 0);

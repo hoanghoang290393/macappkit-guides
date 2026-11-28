@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Contacts to a Web CRM That Has No Import</title><meta name="description" content="CRM with no CSV import, or one locked behind a plan? Fill its Add Contact form from an Excel or CSV file, with data checks and a retry for failures."><link rel="canonical" href="https://guides.macappkit.com/import-contacts-into-crm-without-import-feature/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to add contacts to a web CRM that has no import feature","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to add contacts to a web CRM that has no import feature</h1>
+<p>A new client sends you a spreadsheet of 300 customers. Your CRM is a self-hosted or niche web app whose "Add contact" screen is the only way in: no CSV import, or an import locked to a higher plan, or one that ignores your custom fields. Here is what you can do, and how a form filler helps.</p>
+<h2>Options, in the order to try them</h2>
+<ol><li><b>Look for import in unexpected places.</b> Check Settings, Admin, Data management and the vendor's help pages. Many CRMs hide import under a menu you would not guess.</li>
+<li><b>Ask the vendor.</b> Support teams sometimes import a file for you, or enable a feature on request.</li>
+<li><b>Use their API or an integration tool</b> if you have a developer or an existing automation setup.</li>
+<li><b>Fill the Add Contact form once per row.</b> This is the fallback, and what Fillhand automates.</li></ol>
+<h2>Clean the spreadsheet first</h2>
+<p>CRM forms are strict about duplicates and formats. Before you start, make sure each row has the fields the form requires (often name and email), that phone numbers are consistent, and that dropdown fields (country, lead source, owner) use the exact labels the CRM shows. Fillhand can help with this inside the panel: it flags empty required cells, values missing from dropdowns, wrong formats and duplicate rows, and it can tidy phone numbers, mixed date styles and name capitalisation. Every change can be undone and the original file is not modified.</p>
+<h2>Step by step with Fillhand</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team.</p>
+<ol><li>Install it and open the CRM's "New contact" page while logged in.</li>
+<li>Drop the Excel or CSV file into the side panel.</li>
+<li>Review the column mapping. Columns like First name, Email and Phone are matched to the fields by label; correct anything wrong. If the form has a field with no matching column, you can set one fixed value for every row, or split or join columns (for example splitting a full name).</li>
+<li>Resolve what the data check finds, then run the first row.</li>
+<li>Open that contact in the CRM and confirm the fields landed where you expect, in particular dropdowns and any custom fields.</li>
+<li>Run the remaining rows. Results show ✓, ✗ or ? per row, and rows that went in are never sent twice, so re-running after an interruption does not create duplicates from the same run.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<p>The project's own test suite includes runs against five self-hosted business web apps (Axelor, YetiForce, Horilla, Gauzy and Perfex), and the same approach applies to other CRMs, but every CRM's form is different, which is why the single-row test matters.</p>
+<h2>Limits you should know about</h2>
+<ul><li>A form filler is slower than a proper import: it works through the screen one record at a time. Hundreds of rows are fine; hundreds of thousands are not a good use of it.</li>
+<li>If the CRM already contains some of these contacts, Fillhand cannot merge them. Some CRMs refuse duplicates with a message ("might already exist"), and Fillhand marks such a row ✗ rather than counting it as done. Deduplicate against an export from the CRM first.</li>
+<li>It cannot create relationships the form does not offer (linking a contact to a company that is picked from a search box may need a test to confirm it works for your CRM).</li>
+<li>CAPTCHAs are not solved; the run pauses for you.</li>
+<li>Linked records on other screens (deals, notes) need their own form and their own run.</li></ul>
+<p>Only import contacts you are entitled to hold, in line with the data-protection rules that apply to you.</p>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a> · <a href="../bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

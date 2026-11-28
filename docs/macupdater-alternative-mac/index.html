@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacUpdater Alternative for Mac: What to Use in 2026</title><meta name="description" content="MacUpdater is discontinued. Compare Latest, Updatest, Homebrew and Uptend fairly, with sources, limits and prices, to pick a replacement."><link rel="canonical" href="https://guides.macappkit.com/macupdater-alternative-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MacUpdater alternative: what to use now that it has stopped", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>MacUpdater alternative: what to use now that it has stopped</h1>
+
+<p>If you searched for a MacUpdater alternative, the short version is that the original is finished. CoreCode's own page says MacUpdater 3's promised lifetime ended on 1 January 2026, that there will be no MacUpdater 4, that daily maintenance has stopped and that updates are no longer verified. Version 3.5 is described as unsupported but free to use, including the old Pro features (source: corecode.io/macupdater; TidBITS covered the shutdown on 9 January 2026). Disclosure: Uptend is made by the MacAppKit team, who publish this site. Other tools change, so check their pages before you decide.</p>
+<h2>Why it matters that it stopped</h2>
+<p>MacUpdater worked from a maintained database of app versions. Without that daily upkeep, it can still open and look fine while its list slowly goes stale. A tool that quietly misses updates is worse than none, because you assume you are covered. So treat 3.5 as something to replace, not just something to keep running.</p>
+<h2>The options, fairly</h2>
+<div class="tbl"><table>
+<tr><th>Tool</th><th>What it checks</th><th>Cost</th><th>Watch out for</th></tr>
+<tr><td>Latest</td><td>Mac App Store and apps that use Sparkle</td><td>Free, open source (GPL-3.0)</td><td>Only those two sources; the author describes updates as occasional</td></tr>
+<tr><td>Updatest</td><td>Homebrew, Mac App Store, Sparkle, Electron apps, GitHub releases, custom sources</td><td>Its site says free; TidBITS reported $9.99 one-time in January 2026, so confirm</td><td>Needs macOS 15; asks for App Management permission</td></tr>
+<tr><td>Homebrew (command line)</td><td>Only apps installed as casks</td><td>Free</td><td>Terminal only; apps you dragged in from a website are invisible to it</td></tr>
+<tr><td>Uptend</td><td>Direct downloads, Homebrew and Mac App Store apps, via each app's own release feed</td><td>Free scanning and alerts; Pro $9.99/year, 4 Macs</td><td>Newer product; Pro needed to install updates for you</td></tr>
+</table></div>
+<p>Sources: github.com/mangerlahn/Latest, updatest.app, tidbits.com, macappkit.com/uptend/.</p>
+<h2>What you can do without installing anything</h2>
+<ul>
+<li>Mac App Store apps: open the App Store and look at Updates, or turn on automatic updates in its settings.</li>
+<li>Apps with their own updater: open the app and choose Check for Updates from its app menu, if it has one.</li>
+<li>Homebrew users: <code>brew outdated --cask</code> lists casks with newer versions.</li>
+</ul>
+<p>This works, but it is a dozen separate habits, and apps that never tell you anything simply fall through.</p>
+<h2>Replacing MacUpdater with Uptend, step by step</h2>
+<ol>
+<li>Download the DMG from the product page, open it and drag Uptend to Applications. It is signed and notarized, needs macOS 14 or later and runs on Apple silicon and Intel.</li>
+<li>Click Scan for Updates. No account is needed to scan.</li>
+<li>Filter the table to Outdated. Each row shows the installed and newest version.</li>
+<li>Use the Ignored list for apps you want to leave alone. The Uptend project includes an import for MacUpdater's ignore list; check the Ignored screen in the app for it.</li>
+<li>With Pro, use Update on a single app or Update All. Uptend keeps the previous version for a week so you can roll back.</li>
+</ol>
+<h2>Honest limits</h2>
+<ul>
+<li>Free Uptend tells you about updates; installing them for you is Pro. Many people will be fine with free alerts plus clicking each app's own updater.</li>
+<li>Uptend relies on each app's published release feed, so a few apps with no public feed may not be trackable.</li>
+<li>Mac App Store apps cannot be updated by Uptend, because sandbox rules stop one app updating another. It points you to the App Store instead.</li>
+<li>Pro is a real subscription: $9.99/year, cancel any time. When it ends, the free features keep working.</li>
+</ul>
+<h2>Which should you pick?</h2>
+<p>Mostly App Store and Sparkle apps and you like open source: Latest. Heavy Homebrew user on macOS 15 or later: look at Updatest. Mixed sources, want a macOS-readiness check, and one-click or background installs: try Uptend free first and see how many of your apps it finds.</p>
+
+<div class="card app"><img src="../img/uptend.png" alt="" width="64" height="64"><div><b>Uptend: keep every Mac app up to date</b><span class="meta">Mac app made by the MacAppKit team. Free scanning and alerts; Pro $9.99/year for 4 Macs, 7-day free trial.</span><br><a class="cta" href="https://macappkit.com/uptend/">See Uptend (macappkit.com)</a> &nbsp; <a href="https://download.macappkit.com/uptend/Uptend.dmg">Direct DMG download</a></div></div>
+<h2>Related guides</h2><ul><li><a href="../update-all-mac-apps-at-once/">Update all Mac apps at once</a></li><li><a href="../mac-apps-not-updating-outdated/">Apps not updating on Mac</a></li><li><a href="../check-apps-compatible-new-macos/">Check app compatibility with a new macOS</a></li><li><a href="../update-mac-apps-not-from-app-store/">Update apps from outside the App Store</a></li><li><a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a></li></ul>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep State Across Claude Code Context Compaction</title><meta name="description" content="Claude Code forgets details after compaction. Keep the next step, running processes and measured numbers in a ledger file loaded by hooks."><link rel="canonical" href="https://guides.macappkit.com/keep-state-across-claude-code-context-compaction/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to keep state across Claude Code context compaction", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to keep state across Claude Code context compaction</h1>
+<p>Long Claude Code sessions fill the context window. When that happens, Claude Code compacts: it replaces the conversation with a summary. Summaries lose detail. After a compaction you may find Claude has forgotten which step it was on, which server it started, or the numbers it had measured, and it starts over or repeats work. The fix is to keep the important state outside the conversation and make sure it comes back after compaction.</p>
+<h2>What gets lost</h2>
+<p>A summary favours the story of what happened over the details you need next. The usual casualties are:</p>
+<ul>
+<li>The exact next step of an unfinished task.</li>
+<li>Background processes, branches and temp files the session created, which then never get cleaned up.</li>
+<li>Measured numbers: test counts, file sizes, timings, money.</li>
+<li>Decisions you made earlier and their reasons.</li>
+</ul>
+<h2>The principle: a file is the source of truth</h2>
+<p>Conversation memory is temporary; a file on disk is not. Keep a short ledger file in your project, for example <code>.longhaul/LEDGER.md</code> or a plain <code>PROGRESS.md</code>, with one line per finished milestone and the next concrete step. Then tell Claude, in CLAUDE.md or the prompt, to read it first and to append a line after each step. Even this manual version helps a lot. A CLAUDE.md file is loaded at the start of each session, so it can hold the standing rule.</p>
+<h2>Automating it with hooks</h2>
+<p>Manual reminders get forgotten, so use Claude Code hooks, scripts that run on lifecycle events. Three events matter here:</p>
+<ol>
+<li><b>PreCompact</b> runs just before compaction. Your hook can print instructions that are added to the summarising step, for example "keep verbatim: the ledger path, every unfinished task with its next step, every process you started, and the numbers measured so far".</li>
+<li><b>PostCompact</b> runs after it, and receives the new summary. Your hook can append that summary, with a timestamp, to the ledger so a copy exists on disk.</li>
+<li><b>SessionStart</b> runs when a session starts, resumes or continues after compaction. Your hook can return the newest part of the ledger as additional context, so Claude begins with the last unfinished step instead of a blank slate.</li>
+</ol>
+<p>Two practical limits: hook output injected as context has a size cap (10,000 characters), so load only the tail of a long ledger, and keep ledger lines short, one per milestone, so the tail stays useful.</p>
+<h2>What to write in the ledger</h2>
+<ul>
+<li>Done: "step 3 finished, 212 tests pass."</li>
+<li>Next: the next concrete action, not a goal.</li>
+<li>Running: PIDs or ports of servers, and temp paths you created, with how to clean them.</li>
+<li>Numbers: anything expensive to measure again.</li>
+</ul>
+<h2>Longhaul's ledger</h2>
+<p>Longhaul is a Claude Code plugin made by the MacAppKit team. Its ledger uses exactly the three hooks above. Before compaction it asks the summariser to keep the ledger path, every unfinished task with its next step, every uncleaned process, server, temp file or branch the session created, and the numbers measured so far, and to drop the narration. After compaction it appends the summary to <code>.longhaul/LEDGER.md</code> with a timestamp. When a session starts, resumes or continues after compaction, it feeds the newest part of the ledger back to Claude, capped well below the hook limit, with an instruction to continue from the last unfinished step and append a line after each finished step.</p>
+<p>The same plugin has a cleanup guard that records the exact processes and temp files a session creates, and nudges Claude once at the end to clean up (it never deletes or kills anything itself), and a token budget guard described in our guide on limiting token use. It uses only the Python standard library, makes no network calls, and works on macOS and Linux with Python 3.8 or later. Installation is unzip, then <code>claude --plugin-dir ~/tools/longhaul</code>, and <code>/hooks</code> shows the entries it loaded. The ledger part is free and MIT-licensed on GitHub; the full Longhaul is pay-what-you-want from $9.</p>
+<div class="card app"><div><b>Longhaul</b><span class="meta">Claude Code plugin made by the MacAppKit team. Pay what you want, from $9.</span><br><a class="cta" href="https://hoanghoang290393.github.io/longhaul/">See Longhaul</a></div></div>
+<h2>Test that it works</h2>
+<ol>
+<li>Start a task with several steps and let Claude write a few ledger lines.</li>
+<li>Run <code>/compact</code> yourself.</li>
+<li>Ask "what is the next step?" The answer should match the ledger, not a vague summary.</li>
+<li>Open the ledger file and confirm a dated compaction entry appeared.</li>
+</ol>
+<p>One honest limit: a ledger only helps if the information gets written. Keep the rule simple (append one line after each finished step) and check the file now and then, because Claude can still skip a step.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

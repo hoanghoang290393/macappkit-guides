@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Update All Mac Apps at Once (App Store and Others)</title><meta name="description" content="Update every Mac app in a few steps: App Store, Homebrew and direct downloads. What macOS does itself, and what an app updater adds."><link rel="canonical" href="https://guides.macappkit.com/update-all-mac-apps-at-once/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to update all your Mac apps at once", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to update all your Mac apps at once</h1>
+
+<p>No single built-in macOS button updates everything. macOS updates itself and Mac App Store apps; everything else depends on how you installed it. Here is what works, in order of effort. Disclosure: Uptend is made by the MacAppKit team, who publish this site. Other tools change, so check their pages before you decide.</p>
+<h2>1. Update the macOS and App Store apps</h2>
+<p>Open System Settings, go to General, then Software Update, to install system updates. Open the App Store app and use Updates to update App Store apps, with an Update All option when several are waiting. In the App Store's settings you can turn on automatic updates so this happens without you.</p>
+<h2>2. Update apps with their own updater</h2>
+<p>Many downloaded apps use a built-in updater (often the open-source Sparkle framework). Open each one and choose Check for Updates, usually in the app menu next to About. Many also check on their own in the background, but not all do, and some never prompt.</p>
+<h2>3. Update Homebrew apps</h2>
+<p>If you installed with Homebrew, run <code>brew update</code> then <code>brew upgrade --cask</code>. Casks that update themselves are skipped by default; Homebrew's documentation describes a <code>--greedy</code> option for those, so read <code>brew upgrade --help</code> before using it.</p>
+<h2>4. The leftover problem</h2>
+<p>Add those three together and you get three places to check, plus apps from small developers that have no updater at all. That is the gap an app updater fills.</p>
+<h2>Doing it in one place with Uptend</h2>
+<ol>
+<li>Install Uptend from the DMG (macOS 14 or later). Click Scan for Updates. It looks at apps from direct downloads, Homebrew and the App Store.</li>
+<li>Switch the table to Outdated and read the installed and newest versions.</li>
+<li>In Pro, click Update on one row, or Update All (shortcut Shift-Command-U). Uptend downloads and installs, showing progress for each app, and you can stop one before the app is replaced.</li>
+<li>If an update misbehaves, open Previous Versions and restore. The old version is kept for a week.</li>
+<li>Optional in Pro: let Uptend install updates in the background on a schedule you pick. You can turn this off any time.</li>
+</ol>
+<p>Free Uptend does steps 1 and 2, plus alerts. You can then update through each app's own updater.</p>
+<h2>Real limits</h2>
+<ul>
+<li>Mac App Store apps are not installed by Uptend; its button opens the App Store for you. Apple's sandbox rules prevent one app from updating another.</li>
+<li>Apps that are open need to quit and reopen to finish updating. Save your work before Update All.</li>
+<li>Apps with no public release feed may not be detected.</li>
+<li>Pro costs $9.99/year for up to 4 Macs, with a 7-day free trial.</li>
+</ul>
+<h2>Tip: do it weekly, not daily</h2>
+<p>Security fixes matter, but you rarely need updates the minute they ship. A weekly scan, or alerts that tell you when something actually changed, is enough for most people. Do read the release notes before updating a tool you depend on for work; Pro can translate notes into your language using Apple Intelligence on macOS 26 or later.</p>
+<p>Alternatives exist too: Latest is free and open source for App Store and Sparkle apps (github.com/mangerlahn/Latest), and Homebrew handles casks. See our <a href="../macupdater-alternative-mac/">MacUpdater alternative</a> comparison.</p>
+
+<div class="card app"><img src="../img/uptend.png" alt="" width="64" height="64"><div><b>Uptend: keep every Mac app up to date</b><span class="meta">Mac app made by the MacAppKit team. Free scanning and alerts; Pro $9.99/year for 4 Macs, 7-day free trial.</span><br><a class="cta" href="https://macappkit.com/uptend/">See Uptend (macappkit.com)</a> &nbsp; <a href="https://download.macappkit.com/uptend/Uptend.dmg">Direct DMG download</a></div></div>
+<h2>Related guides</h2><ul><li><a href="../macupdater-alternative-mac/">MacUpdater alternative</a></li><li><a href="../mac-apps-not-updating-outdated/">Apps not updating on Mac</a></li><li><a href="../check-apps-compatible-new-macos/">Check app compatibility with a new macOS</a></li><li><a href="../update-mac-apps-not-from-app-store/">Update apps from outside the App Store</a></li><li><a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a></li></ul>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

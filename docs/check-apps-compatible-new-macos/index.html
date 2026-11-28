@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check if Your Mac Apps Work on the New macOS</title><meta name="description" content="How to find Intel-only apps, old plug-ins and drivers before you upgrade macOS, using built-in tools and Uptend's macOS 28 readiness check."><link rel="canonical" href="https://guides.macappkit.com/check-apps-compatible-new-macos/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to check if your apps are compatible with the new macOS", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to check if your apps are compatible with the new macOS</h1>
+
+<p>Before a big macOS upgrade, the useful question is which of your apps, plug-ins and drivers will break. macOS does not give you one list, but you can build one. Disclosure: Uptend is made by the MacAppKit team, who publish this site. Other tools change, so check their pages before you decide.</p>
+<h2>What macOS gives you</h2>
+<ol>
+<li><b>Architecture.</b> Open Apple menu, About This Mac, More Info, System Report, then Software, Applications. The Kind column shows Apple silicon, Intel or Universal for each app. Intel-only apps run through Rosetta on Apple-silicon Macs. Apple said at WWDC 2025 that Rosetta would stay through macOS 27 with limited use after that (verify on developer.apple.com), so Intel-only apps are the first at risk.</li>
+<li><b>Vendor pages.</b> Search the app's website for macOS compatibility notes. Developers often publish these around release time.</li>
+<li><b>Legacy items.</b> Look in /Library/Extensions, the Plug-Ins and Printers folders, and Login Items for kernel extensions, drivers and plug-ins. Printer and scanner drivers are common offenders.</li>
+</ol>
+<p>This is accurate but tedious; with 100 apps it is an afternoon.</p>
+<h2>Using Uptend's macOS 28 Ready check</h2>
+<ol>
+<li>Install Uptend (macOS 14 or later) and run a scan.</li>
+<li>Open the macOS 28 tab. A single score summarises readiness, with tiles for apps, plug-ins and drivers. On the developer's own Mac it showed 77/100 with a short list of risks: a compression tool, an uninstaller, a printer driver and a Quick Look plug-in.</li>
+<li>Open each flagged item. Often it is an Intel-only tool that needs an updated build or a replacement.</li>
+<li>Update outdated apps first, then rescan; many flags disappear once the developer has shipped a newer universal build.</li>
+<li>Use Share Report to send the list to someone, or keep it for later.</li>
+</ol>
+<p>The report and scan are in the free version, with no account.</p>
+<h2>Limits you should know</h2>
+<ul>
+<li>The score is a guide, not a guarantee. It looks at architecture and what the app's own information says; it cannot test every feature of every app.</li>
+<li>Apple has not shipped macOS 28 to everyone yet, so final compatibility depends on each developer. Treat flags as "check this", not "this will break".</li>
+<li>Drivers and plug-ins from hardware makers are the hardest to judge; check the maker's site.</li>
+<li>Uptend itself needs macOS 14 or later.</li>
+</ul>
+<h2>A safe upgrade routine</h2>
+<ol>
+<li>Run the checks above and list anything flagged.</li>
+<li>Update everything that has a newer version.</li>
+<li>Make a full Time Machine backup.</li>
+<li>Upgrade on a weekday, not before a deadline, and keep installers for any app that has no newer build.</li>
+</ol>
+<p>Related: <a href="../update-all-mac-apps-at-once/">updating all apps at once</a>.</p>
+
+<div class="card app"><img src="../img/uptend.png" alt="" width="64" height="64"><div><b>Uptend: keep every Mac app up to date</b><span class="meta">Mac app made by the MacAppKit team. Free scanning and alerts; Pro $9.99/year for 4 Macs, 7-day free trial.</span><br><a class="cta" href="https://macappkit.com/uptend/">See Uptend (macappkit.com)</a> &nbsp; <a href="https://download.macappkit.com/uptend/Uptend.dmg">Direct DMG download</a></div></div>
+<h2>Related guides</h2><ul><li><a href="../macupdater-alternative-mac/">MacUpdater alternative</a></li><li><a href="../update-all-mac-apps-at-once/">Update all Mac apps at once</a></li><li><a href="../mac-apps-not-updating-outdated/">Apps not updating on Mac</a></li><li><a href="../update-mac-apps-not-from-app-store/">Update apps from outside the App Store</a></li><li><a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a></li></ul>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

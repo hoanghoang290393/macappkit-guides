@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Which App Is Using Your External Drive on Mac</title><meta name="description" content="See which app has files open on your external drive or SD card: Activity Monitor, the lsof Terminal command and a menu bar shortcut."><link rel="canonical" href="https://guides.macappkit.com/find-which-app-is-using-my-external-drive-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to find which app is using your external drive on a Mac", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to find which app is using your external drive on a Mac</h1>
+<p>Finder tells you a drive is busy, but never by whom. If you want to know which app has files open on an external drive, SD card or disk image, you have three practical routes: Activity Monitor, the Terminal command <code>lsof</code>, or an app that shows the answer for you. This guide covers each one and what the output means.</p>
+<h2>Why a drive looks "in use"</h2>
+<p>A drive is in use when any process holds an open file or has it as its working folder. That includes the obvious (a video editor with a project on the drive) and the invisible: Quick Look previews, a Terminal tab sitting in the drive, Spotlight indexing, Time Machine, a photo library that syncs, and cloud sync tools that watch folders. A process does not need to be doing anything to hold a file open.</p>
+<h2>Method 1: Activity Monitor</h2>
+<ol>
+<li>Open Activity Monitor (Applications, Utilities).</li>
+<li>Choose a process, then click the info button (i) in the toolbar, or double-click it.</li>
+<li>Open the <b>Open Files and Ports</b> tab. It lists every file the process has open.</li>
+</ol>
+<p>This works when you already suspect an app. Use the search field to look for a process, then check whether any listed path starts with <code>/Volumes/YourDrive</code>. It is slow when you do not know the suspect, because you must open processes one at a time.</p>
+<h2>Method 2: lsof in Terminal</h2>
+<p>lsof means "list open files". Give it the mount point of the drive and it names every process with a file open on that volume. Drives mount under /Volumes:</p>
+<p><code>ls /Volumes</code></p>
+<p><code>lsof /Volumes/MyDrive</code></p>
+<p>The columns you need are COMMAND (the program), PID (its process number), USER and NAME (the file). Names with spaces need quotes or backslashes: <code>lsof "/Volumes/My Drive"</code>. If nothing prints, no process you own has a file open there. Run it again with sudo to include other users and system processes:</p>
+<p><code>sudo lsof /Volumes/MyDrive</code></p>
+<p>To search for a single file, pass its path: <code>lsof "/Volumes/MyDrive/Movie.mov"</code>. The option <code>+D</code> scans a folder recursively. It is useful for a subfolder, but it can take a long time on a large drive.</p>
+<p>Common names you may see:</p>
+<ul>
+<li><b>mds, mds_stores, mdworker:</b> Spotlight indexing. Wait, or turn off indexing for that drive with <code>sudo mdutil -i off /Volumes/MyDrive</code>.</li>
+<li><b>backupd:</b> Time Machine. Stop it from the menu bar or with <code>tmutil stopbackup</code>.</li>
+<li><b>fseventsd, Finder, QuickLookUIService:</b> background helpers. They often release the drive after a few seconds or after you close the Finder window showing it.</li>
+<li><b>Photos, Preview, Lightroom, your editor:</b> normal apps. Quit them.</li>
+</ul>
+<h2>What you may not be able to see</h2>
+<p>Some system processes run as root. Without sudo, lsof leaves them out, and even with it, the result of a failed eject may be a snapshot that has already changed. If the output is empty but the eject still fails, wait ten seconds and retry, close all Finder windows, or restart. That is a real limitation of every method here, including apps built on the same system calls.</p>
+<h2>Method 3: Heldup, from the menu bar</h2>
+<p>Heldup is a free Mac app made by the MacAppKit team that does the lookup automatically. It sits in the menu bar and lists every external drive, SD card, mounted disk image and network share. If you click Eject and macOS refuses, Heldup lists each holding app with its name and icon, how many files it has open and an example file path. Quit App asks that app to close politely (it can still ask you to save), then ejects the drive again.</p>
+<p>It also has a file check. If a file in the Trash says "the operation can't be completed because the item is in use", drop the file on Heldup, or choose Check a File, to see which app has it open.</p>
+<p>It looks only at programs running under your own user account, so it needs no administrator password, no helper tool and no Full Disk Access. When macOS does not reveal who is holding a drive, Heldup says so, offers a 10-second retry and only force-ejects after you confirm the risk. It is free, with every feature included, in exchange for one anonymous weekly report (hashed Mac ID, version, feature counts) that you agree to on first launch. It needs macOS 13 or later.</p>
+<div class="card app"><img src="../img/heldup.png" alt="" width="64" height="64"><div><b>Heldup</b><span class="meta">Free menu bar app for Mac, made by the MacAppKit team. No account, no ads.</span><br><a class="cta" href="https://macappkit.com/heldup/">Get Heldup (free)</a></div></div>
+<h2>Quick decision guide</h2>
+<ul>
+<li>Know which app? Quit it, then eject.</li>
+<li>Do not know, and comfortable with Terminal: <code>lsof /Volumes/MyDrive</code>.</li>
+<li>Want an answer in one click: Heldup.</li>
+<li>Nothing shows up: wait, close Finder windows, empty the Trash, or restart.</li>
+</ul>
+<p>The MacAppKit team also makes <a href="https://macappkit.com/sweepvault/">Sweepvault</a> (safe junk cleanup with a 30-day undo vault) and <a href="https://macappkit.com/uptend/">Uptend</a> (finds updates for your apps), if you like small, focused Mac tools.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

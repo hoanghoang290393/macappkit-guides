@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add Products to a Store Admin from a Spreadsheet</title><meta name="description" content="No CSV import in your shop admin? Fill the add-product form from an Excel or CSV file, one row per product, with a test run and a retry for failed rows."><link rel="canonical" href="https://guides.macappkit.com/add-products-to-online-store-admin-from-spreadsheet/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to add products to your online store admin from a spreadsheet","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to add products to your online store admin from a spreadsheet</h1>
+<p>You have a supplier price list with 150 products in Excel. Your shop's admin panel has an "Add product" form with a name, price, SKU, category dropdown and description. Typing 150 products by hand takes a full day and every slip becomes a wrong price on the live shop. This guide covers the sensible options and where Fillhand fits, including where it does not.</p>
+<h2>What people do today</h2>
+<ul><li><b>Use the platform's own CSV import.</b> Most big shop platforms have one, and if yours does, use it. It is faster than any form filler. Download the sample file, copy your columns into it, upload.</li>
+<li><b>Hire someone or a freelancer to key it in.</b> Works, costs money, and the errors are still human ones.</li>
+<li><b>Write a script against the shop's API.</b> The cleanest answer if you can code and the shop exposes an API, but it takes a developer.</li>
+<li><b>Type or copy-paste cell by cell.</b> Fine for 5 products, painful at 150.</li></ul>
+<p>The gap is a shop admin with no import, or an import that cannot set the fields you need (a custom field, a category, an attribute). There the add-product form is the only way in, and that is the one job a form filler can do.</p>
+<h2>Prepare the spreadsheet</h2>
+<ul><li>One product per row, one header row. Use clear headers such as Name, Price, SKU, Category, Description.</li>
+<li>Match the form's rules. If the category is a dropdown, the cell must hold the exact label from that dropdown. Prices should be plain numbers in the format the shop expects (for example 19.90, not "19,90 EUR").</li>
+<li>Work on a copy. Fillhand never changes your original file, but a copy is still good habit.</li></ul>
+<h2>Do it with Fillhand, step by step</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team. It fills a web form from the rows of your Excel or CSV file.</p>
+<ol><li>Install it from the Chrome Web Store and open your shop admin on the "Add product" page, logged in as you normally would. Fillhand never asks for or stores your password.</li>
+<li>Open the Fillhand side panel and drop your file in.</li>
+<li>Check the column-to-field pairing. Fillhand matches columns such as Price and SKU to fields by their labels; fix any pair that is wrong.</li>
+<li>Look at the data check. It flags empty required cells, values that are not in a dropdown (a misspelt category, for example), wrong formats and duplicate rows, each with a one-click fix or "skip these rows". Convert values if needed, such as mapping your supplier's category names to your shop's names.</li>
+<li>Run one or two rows first. Open the products in the shop and look at them on the real storefront page.</li>
+<li>Run the rest. Each row is marked ✓ (went in), ✗ (the page refused it) or ? (needs a look). No row is sent twice.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>When a product fails</h2>
+<p>Fix the cell in the table and re-run only the failed rows. If Chrome closes or the laptop sleeps mid-run, open the panel and carry on from the exact row. You can export the results to CSV as a record of what went in.</p>
+<h2>Limits you should know about</h2>
+<ul><li>Fillhand types into the form the way you would. It cannot do more than the form allows: if the admin form has no field for a thing, it cannot set it.</li>
+<li>Product images: uploading a file per row is supported in version 2.0 but is newer than the text-field features, so test it on two rows before trusting it on all of them.</li>
+<li>Very complex editors (rich-text descriptions, custom widgets) are handled for many common libraries, but not every shop theme. The first test row tells you quickly.</li>
+<li>It will not solve CAPTCHAs. If the admin shows one, the run pauses and notifies you; you solve it and the run continues.</li>
+<li>It is not a replacement for an import tool. If your platform offers a working CSV import, use that.</li>
+<li>Google Sheets are not read directly; download the sheet as .xlsx or .csv first.</li></ul>
+<p>Only use it on a shop you own or are authorised to manage.</p>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="../autofill-web-form-from-excel-csv/">How to autofill a web form from Excel or CSV</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

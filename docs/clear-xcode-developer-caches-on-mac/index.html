@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Clear Xcode and Developer Caches on Mac</title><meta name="description" content="Where Xcode DerivedData, simulators, archives and package caches hide on a Mac, how to clear them by hand, and how Sweepvault does it with a preview."><link rel="canonical" href="https://guides.macappkit.com/clear-xcode-developer-caches-on-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to clear Xcode and other developer caches on a Mac", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to clear Xcode and other developer caches on a Mac</h1>
+<p class="lede">Developer machines fill up quietly. Xcode, simulators, package managers and old project folders can hold tens of gigabytes, and most of it can be regenerated. The trick is knowing which part is rebuildable and which is not.</p>
+<p>Disclosure: Sweepvault is made by the MacAppKit team, who publish this site, so weigh our view accordingly.</p>
+<h2>The usual suspects, and the built-in way to clear them</h2>
+<div class="tbl"><table>
+<tr><th>What</th><th>Where</th><th>Safe to remove?</th></tr>
+<tr><td>Xcode DerivedData</td><td><code>~/Library/Developer/Xcode/DerivedData</code></td><td>Yes. Xcode rebuilds it; the next build is slower</td></tr>
+<tr><td>Simulator runtimes and devices</td><td>Xcode &gt; Settings &gt; Platforms; <code>xcrun simctl delete unavailable</code></td><td>Yes, but runtimes must be re-downloaded if needed</td></tr>
+<tr><td>iOS DeviceSupport</td><td><code>~/Library/Developer/Xcode/iOS DeviceSupport</code></td><td>Usually; Xcode re-creates it when you reconnect a device, which takes time</td></tr>
+<tr><td>Archives</td><td>Xcode &gt; Window &gt; Organizer</td><td>Only if you no longer need those builds; they hold your submitted binaries and symbols</td></tr>
+<tr><td>Package caches</td><td>for example <code>npm cache</code>, <code>~/.gradle/caches</code>, <code>~/.cargo/registry</code>, Homebrew</td><td>Yes, they download again; use the tool's own command where there is one, such as <code>brew cleanup</code></td></tr>
+<tr><td>Project build folders</td><td><code>node_modules</code>, Rust <code>target</code>, Swift <code>.build</code>, Python virtual environments</td><td>Yes in old projects; reinstall when you return to them</td></tr>
+</table></div>
+<p>To find the weight first, run <code>du -sh ~/Library/Developer/* 2&gt;/dev/null</code>. Quit Xcode before deleting anything in its folders. The in-Xcode command Product &gt; Clean Build Folder only cleans the current project, so it does not clear the whole DerivedData directory.</p>
+<h2>Doing it with Sweepvault</h2>
+<ol>
+<li>Run Smart Scan. Developer data appears under <b>Developer junk</b> (Xcode build data, device support, archives), <b>Package and model caches</b> (Homebrew, pip, Cargo, Go, Maven, Hugging Face, conda and others) and <b>Old project build folders</b> (node_modules, Rust target, Swift .build, Python venvs).</li>
+<li>Open <b>Cleanup</b> and read the labels. Xcode DerivedData, simulator caches, the documentation cache, SwiftUI preview data and device logs are marked safe and are deleted, since Xcode recreates them. Device support files and archives are marked for review and go to the undo vault if you remove them. Package caches and project build folders are marked for review and not pre-selected, because you may not want to redownload everything.</li>
+<li>Tick what you want to clear, press Clean, and watch the progress. Anything that went to the vault can be restored from the Recovery tab within 30 days.</li>
+<li>The Space tab shows a map, which helps find a build folder in a project you forgot.</li>
+</ol>
+<div class="card app"><img src="../img/sweepvault.png" alt="" width="64" height="64"><div><b>Sweepvault</b><span class="meta">Preview developer junk before it goes; 30-day undo vault</span><br><a class="cta" href="https://macappkit.com/sweepvault/">See Sweepvault</a> <a class="cta" href="https://download.macappkit.com/sweepvault/Sweepvault.dmg">Download the DMG</a></div></div>
+<h2>Limits</h2>
+<ul>
+<li>Sweepvault does not delete simulator runtimes or simulator device data; it clears simulator caches. Remove runtimes in Xcode &gt; Settings &gt; Platforms or with <code>xcrun simctl</code>.</li>
+<li>Archives and device support files are only suggested for review. If you rely on an old archive for symbolication, keep it.</li>
+<li>Maven's local repository can hold artifacts you built yourself (from <code>mvn install</code>), which cannot be downloaded again. Sweepvault therefore sends it to the vault instead of deleting it.</li>
+<li>It does not run tool commands such as <code>docker system prune</code> or <code>brew cleanup</code>; for those, use the tool.</li>
+<li>Do not clean while a build is running. The first build after clearing DerivedData will be slow.</li>
+</ul>
+<h2>A sensible routine</h2>
+<p>Once a month, run a scan, clear DerivedData and old build folders, and clean package caches only when you need the space. Keep recent archives. Our <a href="../mac-storage-full-what-is-safe-to-delete/">general guide to a full Mac</a> covers the non-developer parts.</p>
+<h2>Why not just delete ~/Library/Developer?</h2><p>Because it is not all cache. The folder also holds things you may want: archives of builds you shipped, device support files that take a long time to fetch again, and in some setups simulator devices with test data inside them. Deleting the whole folder is a blunt move that is hard to reverse. Clearing the rebuildable parts first, one at a time, usually frees most of the space for much less risk. After clearing, open your project, let Xcode re-index, and confirm a clean build works before moving on to the next folder.</p>
+<p class="meta">Sweepvault facts, as listed on its page: macOS 14 Sonoma or later, Apple silicon and Intel, no account. Cleaning, the 30-day undo vault, the large and duplicate file finder, the space map and clean uninstall are free. Pro adds file recovery and Time Machine search: $12.99 a year or $29.99 once for up to 3 Macs, with a 7-day trial in the app; purchases are final.</p>
+
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

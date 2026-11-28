@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac Apps Not Updating? Find Outdated Apps and Fix It</title><meta name="description" content="Why some Mac apps never show updates, how to find outdated apps, and fixes for App Store, Sparkle and Homebrew apps."><link rel="canonical" href="https://guides.macappkit.com/mac-apps-not-updating-outdated/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mac apps not updating: how to find the outdated ones", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>Mac apps not updating: how to find the outdated ones</h1>
+
+<p>If an app on your Mac seems stuck on an old version, the cause is usually one of a few things. The fixes depend on where the app came from. Disclosure: Uptend is made by the MacAppKit team, who publish this site. Other tools change, so check their pages before you decide.</p>
+<h2>Why apps stay outdated</h2>
+<ul>
+<li><b>No updater inside the app.</b> Some small apps simply never check. You have to download the new version yourself.</li>
+<li><b>Updater turned off.</b> Apps with a built-in updater often have a setting to check automatically; it may be off.</li>
+<li><b>App Store updates paused or waiting.</b> Open the App Store, go to Updates and refresh. Make sure you are signed in.</li>
+<li><b>Your macOS is too old</b> for the newest version, so the developer's updater will not offer it.</li>
+<li><b>Homebrew casks that update themselves</b> are skipped by <code>brew upgrade</code> unless you add the option the docs call <code>--greedy</code>.</li>
+<li><b>Permissions.</b> An app in a protected folder, or one a manager like Updatest needs App Management access for, may fail to replace itself.</li>
+</ul>
+<h2>Fix it by hand</h2>
+<ol>
+<li>App Store apps: App Store, Updates, then Update All.</li>
+<li>Other apps: open it, choose Check for Updates from the app menu. If it is missing, open the developer's website and download the latest build.</li>
+<li>Homebrew: <code>brew outdated --cask</code> shows what is behind.</li>
+<li>Still stuck: check the app's requirements on its site for minimum macOS.</li>
+</ol>
+<h2>Find every outdated app at once with Uptend</h2>
+<ol>
+<li>Open Uptend and click Scan for Updates. A scan of a typical Mac takes seconds; on the developer's own Mac with 28 apps it took under two seconds to scan and a few seconds to check versions.</li>
+<li>Choose the Outdated filter. You see installed version beside newest version, with an info icon for details.</li>
+<li>For each row, the button says what will happen: Update, App Store (opens the store) or Open Page.</li>
+<li>Right-click or use the detail panel for more actions, including uninstalling an app with its leftovers (moved to the Trash).</li>
+<li>Turn on new-version alerts so you hear about future updates without opening anything.</li>
+</ol>
+<h2>What Uptend cannot fix</h2>
+<ul>
+<li>If the developer has stopped shipping updates, there is nothing to find. Uptend can still show that the app is old and, via the macOS readiness report, whether it is likely to work on the next macOS.</li>
+<li>Apps with no public feed may be missing from tracking. Mac apps you built yourself or got from a private source typically are.</li>
+<li>Installing updates automatically is Pro ($9.99/year, 4 Macs, 7-day trial). Free gives scanning and alerts.</li>
+<li>If an update itself fails because of permissions or a damaged app, Uptend shows an error on that row; you may still need to reinstall manually.</li>
+</ul>
+<h2>Prevention</h2>
+<p>Pick one place to check: either an updater app or a weekly habit. Prefer apps that update themselves through a trusted channel, and delete apps you no longer use, since each one is something to keep patched. See also <a href="../update-all-mac-apps-at-once/">how to update all Mac apps at once</a>.</p>
+
+<div class="card app"><img src="../img/uptend.png" alt="" width="64" height="64"><div><b>Uptend: keep every Mac app up to date</b><span class="meta">Mac app made by the MacAppKit team. Free scanning and alerts; Pro $9.99/year for 4 Macs, 7-day free trial.</span><br><a class="cta" href="https://macappkit.com/uptend/">See Uptend (macappkit.com)</a> &nbsp; <a href="https://download.macappkit.com/uptend/Uptend.dmg">Direct DMG download</a></div></div>
+<h2>Related guides</h2><ul><li><a href="../macupdater-alternative-mac/">MacUpdater alternative</a></li><li><a href="../update-all-mac-apps-at-once/">Update all Mac apps at once</a></li><li><a href="../check-apps-compatible-new-macos/">Check app compatibility with a new macOS</a></li><li><a href="../update-mac-apps-not-from-app-store/">Update apps from outside the App Store</a></li><li><a href="../homebrew-cask-vs-app-updater/">Homebrew cask vs app updater</a></li></ul>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

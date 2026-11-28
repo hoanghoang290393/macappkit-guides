@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Completely Uninstall Apps on Mac (Leftovers Too)</title><meta name="description" content="Dragging an app to the Trash leaves files behind. Where leftovers hide, how to remove them by hand, and how Sweepvault previews and undoes uninstalls."><link rel="canonical" href="https://guides.macappkit.com/how-to-completely-uninstall-apps-on-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to completely uninstall an app on a Mac, leftovers included", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to completely uninstall an app on a Mac, leftovers included</h1>
+<p class="lede">Dragging an app to the Trash removes the app bundle, not everything it created. Preferences, caches, support files and background helpers usually stay. They are small individually, but they add up, and some are launch agents that keep running.</p>
+<p>Disclosure: Sweepvault is made by the MacAppKit team, who publish this site, so weigh our view accordingly.</p>
+<h2>The built-in way</h2>
+<ol>
+<li>Quit the app, including any menu bar part.</li>
+<li>Drag it from Applications to the Trash, or in Launchpad hold Option and click the X (this only works for apps installed from the App Store). In recent macOS versions you can also delete apps from System Settings &gt; General &gt; Storage &gt; Applications.</li>
+<li>Check whether the developer supplies an uninstaller, which is common for apps with drivers, audio plugins or system extensions. Use it first.</li>
+<li>Look for leftovers. In Finder choose <b>Go &gt; Go to Folder</b> and check these folders for names matching the app or its developer:
+<br><code>~/Library/Application Support</code>, <code>~/Library/Caches</code>, <code>~/Library/Preferences</code>, <code>~/Library/Containers</code>, <code>~/Library/Group Containers</code>, <code>~/Library/Saved Application State</code>, <code>~/Library/LaunchAgents</code>, and the same folders in <code>/Library</code>.</li>
+<li>To match precisely, get the app's bundle identifier before deleting it: <code>mdls -name kMDItemCFBundleIdentifier /Applications/Name.app</code>. Files named with that identifier are certainly the app's. Files that only share a word with its name might not be.</li>
+<li>Empty the Trash.</li>
+</ol>
+<p>The danger is guessing: a folder called "Google" may belong to Chrome, Drive and other apps. Delete only what you can match.</p>
+<h2>With Sweepvault</h2>
+<p>Sweepvault can do this. It is the part of the app that does the matching and previewing for you.</p>
+<ol>
+<li>Open the <b>Apps</b> tab. It lists installed apps with their sizes.</li>
+<li>Select an app. Sweepvault finds its leftover files and shows the list before anything is removed.</li>
+<li>The list is graded by confidence. Files that match the app's bundle identifier are pre-selected. Files that merely look related by name, or that seem to belong to no installed app, are shown for review and are not pre-selected.</li>
+<li>Press Remove. For apps owned by your user account, the app and the selected leftovers go into the 30-day undo vault, so you can put the app back from <b>Recovery</b> if you removed it by mistake. For apps owned by root, macOS asks for an administrator password, and they are moved to the Trash.</li>
+<li>The same list can also surface leftovers of apps you deleted long ago, shown as orphans for review.</li>
+</ol>
+<div class="card app"><img src="../img/sweepvault.png" alt="" width="64" height="64"><div><b>Sweepvault</b><span class="meta">Clean uninstall with preview and undo; free</span><br><a class="cta" href="https://macappkit.com/sweepvault/">See Sweepvault</a> <a class="cta" href="https://download.macappkit.com/sweepvault/Sweepvault.dmg">Download the DMG</a></div></div>
+<h2>Limits</h2>
+<ul>
+<li>Apple's own apps inside /System, and apps macOS marks as restricted, cannot be removed. Sweepvault locks them on purpose.</li>
+<li>Leftover matching is heuristic when it goes beyond the bundle identifier. That is why those items are not pre-selected; read them.</li>
+<li>It does not clean up drivers, kernel or system extensions that need their own uninstaller. Use the vendor's.</li>
+<li>Apps that are running are skipped; quit them first.</li>
+<li>Undo for root-owned apps comes from the Trash rather than the vault.</li>
+</ul>
+<h2>Other good tools for this job</h2>
+<p>If uninstalling is all you need, <a href="https://freemacsoft.net/appcleaner/">AppCleaner</a> is a simple free drag-and-drop utility, and <a href="https://github.com/alienator88/Pearcleaner">Pearcleaner</a> is a free open-source option; check the repository for recent activity. CleanMyMac and other suites also include uninstallers. Sweepvault is worth trying if you want the preview and the undo behind it.</p>
+<p>Related: <a href="../safe-cleanmymac-alternatives-compared/">Mac cleaners compared</a>.</p>
+<h2>Subscriptions and licences</h2><p>Uninstalling an app does not cancel a subscription. If you paid through the App Store, cancel under your Apple account subscriptions; if you paid the developer directly, cancel on their site. Some apps also keep a licence in the Keychain; if you may reinstall later, note your licence key before removing anything.</p>
+<p class="meta">Sweepvault facts, as listed on its page: macOS 14 Sonoma or later, Apple silicon and Intel, no account. Cleaning, the 30-day undo vault, the large and duplicate file finder, the space map and clean uninstall are free. Pro adds file recovery and Time Machine search: $12.99 a year or $29.99 once for up to 3 Macs, with a 7-day trial in the app; purchases are final.</p>
+
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

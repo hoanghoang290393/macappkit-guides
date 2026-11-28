@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Limit Claude Code Token Usage on Long Runs</title><meta name="description" content="Long Claude Code sessions can burn millions of tokens. Practical ways to cap usage: context hygiene, caps, a status line and a budget-guard hook."><link rel="canonical" href="https://guides.macappkit.com/limit-claude-code-token-usage-long-runs/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to limit Claude Code token usage on long runs", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to limit Claude Code token usage on long runs</h1>
+<p>A short Claude Code session costs little. A long one, such as a big refactor, an overnight task or a loop that retries, can use millions of tokens before you notice. This guide covers practical ways to keep that under control: habits that lower usage, ways to watch it, and a hard stop for when you are away from the keyboard.</p>
+<h2>Why long runs get expensive</h2>
+<p>Each turn sends the conversation so far back to the model. Prompt caching makes repeated context cheaper to read, but cached reads still count toward your usage, and every file read, command output and tool result adds to what is resent. A session that goes 300 turns deep resends a lot. Long runs also tend to retry, and a loop that repeats the same failing step spends tokens without making progress.</p>
+<h2>Habits that reduce usage</h2>
+<ul>
+<li><b>One task per session.</b> Use <code>/clear</code> when you switch tasks so old context is not carried along.</li>
+<li><b>Compact on purpose.</b> <code>/compact</code> replaces history with a summary. You can pass instructions on what to keep. Doing it at a natural break beats letting it happen mid-step.</li>
+<li><b>Keep tool output small.</b> Ask for <code>head</code>, <code>tail</code> or filtered output instead of dumping whole logs or large files into the conversation.</li>
+<li><b>Be specific about files.</b> "Fix the bug in src/parser.ts" costs less than letting the agent explore the whole repository.</li>
+<li><b>Check where it goes.</b> <code>/context</code> shows what is filling the window, and <code>/cost</code> shows what the session has used. Run <code>claude --help</code> to see current options for non-interactive runs, since some versions have flags that cap turns or spend.</li>
+<li><b>Choose the model for the job.</b> Simple edits rarely need your most expensive model.</li>
+</ul>
+<h2>Watch it live: a status line</h2>
+<p>Claude Code can show a custom status line that runs a command and prints the result. It passes your session data to that command as JSON on standard input, including context window use, rate limit use and cost. A one-line status that shows context percent and cost makes a runaway session visible early. Add it to <code>~/.claude/settings.json</code>:</p>
+<p><code>"statusLine": { "type": "command", "command": "python3 ~/tools/longhaul/statusline.py" }</code></p>
+<h2>A hard stop: a budget hook</h2>
+<p>Habits and displays rely on you looking. For unattended runs you want a limit that acts by itself. Claude Code hooks let you run a script on events such as PostToolUse and Stop, and a hook can tell Claude to stop with a reason. A budget guard does this:</p>
+<ol>
+<li>After each tool call, read the session transcript and count tokens used.</li>
+<li>Compare with a cap, for example 5 million per session and 30 million per project.</li>
+<li>At 80%, warn once. At 100%, stop with a clear message.</li>
+</ol>
+<p>The details matter: a transcript repeats the same message across streamed lines, so you must count each message once, and reading the whole file on every call gets slow when it reaches tens of megabytes, so read only what was added since last time. A project-wide total also needs to survive restarts.</p>
+<h2>Longhaul does exactly this</h2>
+<p>Longhaul is a Claude Code plugin made by the MacAppKit team. Its budget guard counts input, cache-write, cache-read and output tokens for each API message once, reads the transcript incrementally and keeps project totals across sessions, so a task that restarts ten times still has one budget. You set the caps in <code>.longhaul/budget.json</code> inside your project:</p>
+<p><code>{ "session_cap": 5000000, "project_cap": 30000000, "warn_at": 0.8 }</code></p>
+<p>It warns at the level you set (80% by default) and stops Claude cleanly at 100% with a reason. It includes the status line described above and a ledger that survives compaction (see our guide on keeping state across compaction), plus a cleanup guard that nudges Claude to stop leftover dev servers and temp files before saying it is done. It uses only the Python standard library, makes no network calls, and runs on macOS and Linux with Python 3.8 or later. Try it for one session with <code>claude --plugin-dir ~/tools/longhaul</code> and run <code>/hooks</code> to confirm it loaded. Add <code>.longhaul/</code> to your <code>.gitignore</code>.</p>
+<p>Longhaul is pay-what-you-want, from $9. The ledger part is free and MIT-licensed on GitHub.</p>
+<div class="card app"><div><b>Longhaul</b><span class="meta">Claude Code plugin made by the MacAppKit team. Pay what you want, from $9.</span><br><a class="cta" href="https://hoanghoang290393.github.io/longhaul/">See Longhaul</a></div></div>
+<h2>A realistic setup</h2>
+<ul>
+<li>Set a session cap you can afford to lose to a bad loop, and a project cap for the whole task.</li>
+<li>Use the status line so you can see the bar fill during interactive work.</li>
+<li>Write the next step to a file before you walk away, so a stop at the cap does not lose your place.</li>
+<li>When the cap triggers, read why, trim the context or fix the loop, then raise the cap only on purpose.</li>
+</ul>
+<p>A cap does not make Claude smarter; it limits the cost of a mistake. That is exactly why it is worth setting before a long run.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

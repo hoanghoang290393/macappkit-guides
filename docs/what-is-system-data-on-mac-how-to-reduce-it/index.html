@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is System Data on Mac and How to Reduce It</title><meta name="description" content="What counts as System Data in macOS Storage, why it grows, how to look inside it with built-in tools, and which parts are safe to reduce."><link rel="canonical" href="https://guides.macappkit.com/what-is-system-data-on-mac-how-to-reduce-it/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What is System Data on a Mac, and how do you reduce it?", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>What is System Data on a Mac, and how do you reduce it?</h1>
+<p class="lede">System Data is the grey bar in macOS Storage that nobody can click into. It is a catch-all label, and that is why it can reach tens or even hundreds of gigabytes without any obvious cause.</p>
+<p>Disclosure: Sweepvault is made by the MacAppKit team, who publish this site, so weigh our view accordingly.</p>
+<h2>What it is</h2>
+<p>macOS sorts your files into named categories (Applications, Documents, Photos, and so on). Whatever it cannot classify lands in System Data. Commonly that includes app caches and logs, files from developer tools, local Time Machine snapshots, virtual memory and swap files, and assorted app support data. The exact contents vary between macOS versions and between Macs, so be wary of anyone who gives you one precise list.</p>
+<h2>Why it grows</h2>
+<ul>
+<li>Caches and logs from browsers, chat apps and creative tools.</li>
+<li>Developer data: Xcode, simulators, package caches, container images.</li>
+<li>Local snapshots made by Time Machine or by macOS before updates. macOS is designed to remove these on its own when space is needed.</li>
+<li>Leftovers from apps that were dragged to the Trash.</li>
+</ul>
+<p>Note that the number can be temporarily inflated right after an update or a big file move, and it may shrink by itself after a restart.</p>
+<h2>How to look inside with free tools</h2>
+<ol>
+<li>Restart first. It clears some temporary files and often changes the number.</li>
+<li>Check your largest folders in Terminal (read-only):<br><code>du -h -d 1 ~/Library 2&gt;/dev/null | sort -h | tail -12</code><br>Folders such as <code>Caches</code>, <code>Application Support</code>, <code>Containers</code> and <code>Developer</code> are the usual suspects.</li>
+<li>List local Time Machine snapshots: <code>tmutil listlocalsnapshots /</code>. If you see many, they explain part of the number. Time Machine will thin them out on its own; you can delete one with <code>tmutil deletelocalsnapshots &lt;date&gt;</code> using the date shown in the list, but only do so if you understand that those are restore points.</li>
+<li>Look at the Storage panel's (i) on Documents and Applications. Large items moved out of System Data into the right category are easier to deal with.</li>
+</ol>
+<h2>What is safe to reduce</h2>
+<p>Safe, in the sense that apps simply rebuild it: caches under <code>~/Library/Caches</code>, old logs, Xcode DerivedData and similar build data, package manager caches. Not safe to touch by hand: anything in /System, databases in Application Support, and the contents of Containers for apps you still use.</p>
+<h2>What Sweepvault does here</h2>
+<p>Be clear about the limit first: Sweepvault cannot open the System Data bar, and no third-party app can see everything macOS counts in it. What it can do is clean the parts you own that tend to live there, with a preview.</p>
+<ol>
+<li>Run Smart Scan. It lists user caches, logs and crash reports, browser and web-app caches, developer junk (Xcode build data and similar), package and model caches, Mail downloads, iOS backups and software updates.</li>
+<li>In <b>Cleanup</b>, review the items. Rebuildable caches and logs are marked safe; larger or personal-looking items are marked for review and are not pre-selected.</li>
+<li>Press Clean. Caches are deleted. Personal files go to the 30-day undo vault so you can put them back.</li>
+<li>Open <b>Space</b>. The map shows what it can measure, and whatever it cannot read is shown as one grey "System data and hidden" block (snapshots, swap, purgeable space and folders macOS does not let apps read). That block is where the honest limit shows.</li>
+</ol>
+<div class="card app"><img src="../img/sweepvault.png" alt="" width="64" height="64"><div><b>Sweepvault</b><span class="meta">Cleans the safe parts of System Data, with preview and undo</span><br><a class="cta" href="https://macappkit.com/sweepvault/">See Sweepvault</a> <a class="cta" href="https://download.macappkit.com/sweepvault/Sweepvault.dmg">Download the DMG</a></div></div>
+<h2>Limits</h2>
+<ul>
+<li>Sweepvault does not delete Time Machine snapshots or touch swap files. For snapshots, use the tmutil method above or let macOS handle them.</li>
+<li>If System Data is huge because of one runaway folder, the Space tab can help you find it, but you decide what to do with it.</li>
+<li>If the number stays large after cleaning and a restart, check for old virtual machines, container disk images or an old iOS backup. Those are yours to judge.</li>
+</ul>
+<p>Related: <a href="../mac-storage-full-what-is-safe-to-delete/">what is safe to delete when the Mac is full</a>.</p>
+<p class="meta">Sweepvault facts, as listed on its page: macOS 14 Sonoma or later, Apple silicon and Intel, no account. Cleaning, the 30-day undo vault, the large and duplicate file finder, the space map and clean uninstall are free. Pro adds file recovery and Time Machine search: $12.99 a year or $29.99 once for up to 3 Macs, with a 7-day trial in the app; purchases are final.</p>
+
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

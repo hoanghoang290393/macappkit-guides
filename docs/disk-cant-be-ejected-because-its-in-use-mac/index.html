@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disk Can't Be Ejected Because It's in Use on Mac: Fix</title><meta name="description" content="Mac says a disk can't be ejected because it's in use? Find the app holding it with Terminal lsof, stop Spotlight or Time Machine, and eject safely."><link rel="canonical" href="https://guides.macappkit.com/disk-cant-be-ejected-because-its-in-use-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "\"Disk can't be ejected because it's in use\" on Mac: how to fix it", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>"Disk can't be ejected because it's in use" on Mac: how to fix it</h1>
+<p>You click Eject and macOS answers: "The disk wasn't ejected because one or more programs may be using it." It offers Force Eject but not the name of the program. The message means some process still has a file or folder open on that drive. Ejecting anyway risks damaging files that are being written, so the goal is to find that process and end it politely. Here are the steps, from simplest to most direct.</p>
+<h2>1. Close the obvious things first</h2>
+<p>Quit apps that may have files on the drive: Preview, Photos, Music, Final Cut or Premiere, Lightroom, Office apps, a Terminal window whose current folder is on the drive, and Finder windows or Quick Look previews showing it. A Terminal tab sitting in <code>/Volumes/MyDrive</code> blocks ejecting. Then try again.</p>
+<h2>2. Check for copies and background indexing</h2>
+<p>If a copy is still running, wait for it. Two macOS services often hold a drive without any visible app:</p>
+<ul>
+<li><b>Spotlight</b> indexes new drives. Check with <code>mdutil -s /Volumes/MyDrive</code>. To stop indexing that drive: <code>sudo mdutil -i off /Volumes/MyDrive</code>. You can also add the drive in System Settings, Spotlight, Search Privacy.</li>
+<li><b>Time Machine</b> may be backing up to or from the drive. Stop a running backup from the menu bar, or with <code>tmutil stopbackup</code>.</li>
+</ul>
+<h2>3. Find the process with Terminal (lsof)</h2>
+<p>This is the reliable way to name the culprit. Open Terminal and list open files on the volume. Replace MyDrive with the drive's name:</p>
+<p><code>lsof /Volumes/MyDrive</code></p>
+<p>With a volume path, lsof lists every process that has a file open anywhere on that file system. Read the COMMAND and PID columns, plus NAME for the file. Example output:</p>
+<p><code>COMMAND   PID  USER   FD  TYPE  NAME<br>Preview  1234  you    txt  REG  /Volumes/MyDrive/report.pdf</code></p>
+<p>There is also the form <code>lsof +D /Volumes/MyDrive</code>. It walks every folder under that path, finds the files open there, and can be very slow on a big drive; the first command is usually quicker and enough.</p>
+<p>Without sudo, lsof only shows processes you own. Add sudo to see system processes, such as <code>mds</code> (Spotlight), <code>fseventsd</code> or backup services: <code>sudo lsof /Volumes/MyDrive</code>.</p>
+<h2>4. Quit that process</h2>
+<p>Prefer quitting the app normally, so that it can ask you to save. If it will not quit, from Terminal you can ask it to terminate:</p>
+<p><code>kill 1234</code></p>
+<p>That sends a polite terminate signal. Only use <code>kill -9 1234</code> if nothing else works, because it does not allow the app to save or clean up. Do not kill system processes unless you know what they do; stop Spotlight or Time Machine in the ways above instead.</p>
+<h2>5. Eject from Terminal</h2>
+<p>Once nothing is holding the drive, eject in Finder, or use diskutil. First find the disk:</p>
+<p><code>diskutil list external</code></p>
+<p>Then eject the whole disk (replace disk4 with yours):</p>
+<p><code>diskutil eject /dev/disk4</code></p>
+<p>The command <code>diskutil unmountDisk force /dev/disk4</code> forces it. Force is the last resort, since unsaved data can be lost and the drive may need repair the next time you connect it.</p>
+<h2>6. If it still refuses</h2>
+<ul>
+<li>Log out and back in, or restart. This closes everything, and a restart is the simple answer when lsof shows nothing.</li>
+<li>A file stuck in the Trash from that drive can also block it; empty the Trash.</li>
+<li>If you only see an error with no process, retry after 10 seconds. Indexing and Quick Look often release the drive shortly after.</li>
+</ul>
+<h2>Without Terminal: Heldup</h2>
+<p>Heldup is a free menu bar app from the MacAppKit team that automates steps 3 to 5. It lists your external drives, SD cards, disk images and network shares with a one-click Eject. When macOS refuses, Heldup shows each app by name and icon, how many files it has open and an example path. Click Quit App and it asks the app to close politely, then ejects again by itself. It needs no admin password, no helper tool and no Full Disk Access, so it only sees programs running under your own account. When a macOS system process holds the drive, it says so plainly, explains what it is, and does not offer to force-quit it.</p>
+<p>Heldup is free in exchange for one anonymous weekly report you agree to when you first open it. It requires macOS 13 or later and runs on Apple silicon and Intel.</p>
+<div class="card app"><img src="../img/heldup.png" alt="" width="64" height="64"><div><b>Heldup</b><span class="meta">Free menu bar app for Mac, made by the MacAppKit team. No account, no ads.</span><br><a class="cta" href="https://macappkit.com/heldup/">Get Heldup (free)</a></div></div>
+<h2>More from the same team</h2>
+<p>If you are tidying a Mac, the MacAppKit team also makes <a href="https://macappkit.com/sweepvault/">Sweepvault</a>, which cleans only junk that is certainly safe, shows everything first and keeps a 30-day undo vault, and <a href="https://macappkit.com/uptend/">Uptend</a>, which finds updates for the apps on your Mac, including direct downloads, Homebrew and the App Store.</p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

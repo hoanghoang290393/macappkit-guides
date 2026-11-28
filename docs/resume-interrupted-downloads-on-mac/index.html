@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Resume Interrupted Downloads on a Mac</title><meta name="description" content="A download stopped halfway on your Mac? Resume it in Safari, Chrome or the Terminal, understand why some cannot resume, and avoid starting over."><link rel="canonical" href="https://guides.macappkit.com/resume-interrupted-downloads-on-mac/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to resume an interrupted download on a Mac", "datePublished": "2026-11-28", "author": {"@type": "Organization", "name": "MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to resume an interrupted download on a Mac</h1>
+<p>A big download dies at 87% because the Wi-Fi dropped or the Mac went to sleep. Whether you can pick it up where it stopped depends on three things: whether the server supports resuming, whether the partial file still exists, and whether the link is still valid. This guide shows how to resume in Safari, Chrome and the Terminal, and what to do when it will not.</p>
+<h2>How resuming works</h2>
+<p>Resuming relies on HTTP range requests. The client tells the server "send me bytes from position N onward", and a server that supports ranges answers with just that part (status 206). If the server does not support ranges, or the file changed since you started, the only option is to begin again. You can check a server with Terminal:</p>
+<p><code>curl -sI https://example.com/big.zip | grep -i accept-ranges</code></p>
+<p>If the answer is <code>Accept-Ranges: bytes</code>, resuming is possible. A response of <code>none</code> or no such header means it probably is not.</p>
+<h2>Resume in Safari</h2>
+<p>Open the Downloads button in the toolbar. An interrupted download shows a circular arrow button next to it; click it to resume. If you quit Safari first, it often keeps the partial file as a <code>.download</code> package in your Downloads folder and the entry returns the next time you open the Downloads list. If there is no arrow, the server or link no longer allows it, so download again from the original page.</p>
+<h2>Resume in Chrome</h2>
+<p>Open the Downloads page (<b>⌘+Shift+J</b> or <b>chrome://downloads</b>). A failed or paused item shows <b>Resume</b>. Chrome keeps a <code>.crdownload</code> file while downloading; do not delete or rename it before resuming. If Resume is missing and the item says "Failed - Network error" or "Forbidden", the link has probably expired, which is common with links signed for a few minutes. Go back to the page and click the download again.</p>
+<h2>Resume in Terminal with curl</h2>
+<p>Terminal is the most predictable way to resume because you control the file name. From the folder that holds the partial file:</p>
+<p><code>curl -L -C - -O https://example.com/big.zip</code></p>
+<p>The <code>-C -</code> option tells curl to find the offset from the file already on disk. If curl reports that the server does not support resuming or that the range is not satisfiable, start over without <code>-C</code>. <code>wget -c URL</code> does the same job if you have wget installed (for example from Homebrew).</p>
+<h2>Why a download will not resume</h2>
+<ul>
+<li><b>The server does not support ranges.</b> Some download endpoints and generated files cannot be resumed.</li>
+<li><b>The link expired.</b> Time-limited or one-use links break after a few minutes; the partial data is fine but the address is no longer accepted.</li>
+<li><b>The file changed.</b> If the file on the server was replaced, the old partial data would produce a corrupt result, so a careful client refuses.</li>
+<li><b>The partial file is gone.</b> Cleaning tools, renaming, or moving the file out of Downloads breaks the connection between the partial data and the download entry.</li>
+<li><b>The Mac slept.</b> Sleep closes network connections. Some clients recover on wake, others report an error. In System Settings you can keep a Mac awake while plugged in when you leave for a long download.</li>
+</ul>
+<h2>Verify the file after resuming</h2>
+<p>A resumed download can still be damaged if something went wrong. If the publisher gives a checksum, compare it:</p>
+<p><code>shasum -a 256 ~/Downloads/big.zip</code></p>
+<p>The output must match the published SHA-256. Disk images and installers often have one on the download page.</p>
+<h2>Using a download manager for reliability</h2>
+<p>If interrupted downloads are a regular problem, a download manager takes the manual steps away. Loadtide, made by the MacAppKit team, keeps a queue and resumes after pauses, sleep, Wi-Fi loss or a restart, and it can take over downloads from Safari, Chrome, Edge, Brave, Arc, Vivaldi and Opera. It can also check a checksum when you provide one. It handles HTTP and HTTPS files only, so it will not resume a torrent or an FTP transfer. Downloading files is free; Pro adds batch links, schedules and the Site Grabber.</p>
+<div class="card app"><img src="../img/loadtide.png" alt="" width="64" height="64"><div><b>Loadtide</b><span class="meta">Download manager for Mac, made by the MacAppKit team. Free for files; Pro $14.99 once or $6.99/year.</span><br><a class="cta" href="https://macappkit.com/loadtide/">See Loadtide for Mac</a></div></div>
+<h2>A quick checklist</h2>
+<ol>
+<li>Do not close the browser or delete the partial file yet.</li>
+<li>Click Resume (Chrome) or the circular arrow (Safari).</li>
+<li>If that fails, return to the original page and download again: the link may have expired.</li>
+<li>For stubborn files use <code>curl -C -</code> in Terminal.</li>
+<li>Check the checksum when one is published.</li>
+</ol>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>

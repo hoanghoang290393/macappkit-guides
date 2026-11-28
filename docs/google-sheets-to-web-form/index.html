@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Sheets to Web Form: Fill Each Row Automatically</title><meta name="description" content="How to send rows from a Google Sheet into a web form: download as Excel or CSV, then fill the form row by row in Chrome. Honest limits and a free option."><link rel="canonical" href="https://guides.macappkit.com/google-sheets-to-web-form/">
+<link rel="stylesheet" href="../style.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to fill a web form from a Google Sheet, row by row","datePublished":"2026-11-28","author":{"@type":"Organization","name":"MacAppKit"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../">MacAppKit Guides</a><nav><a class="h" href="../#games">Games</a><a href="../#tools">Tools</a></nav></div></header>
+<main class="wrap">
+<h1>How to fill a web form from a Google Sheet, row by row</h1>
+<p>Your data lives in Google Sheets and you need it in a web form that takes one entry at a time. Searches for "Google Sheets to web form" tend to bring up two different jobs, so first be clear which one you have.</p>
+<h2>Two different jobs</h2>
+<ul><li><b>Sheet to form (this guide):</b> data already in a sheet needs to be entered into a form on some other website.</li>
+<li><b>Form to sheet:</b> a Google Form (or another form) collects answers into a sheet. That is built into Google Forms and needs nothing here.</li></ul>
+<h2>Ways to get sheet rows into a form</h2>
+<ul><li><b>Apps Script or an API.</b> If the form's owner offers an API, or the form is your own Google Form with a pre-filled link, a script can submit it. Needs code and access to the form's backend.</li>
+<li><b>Automation platforms.</b> Connect Sheets to apps that have connectors. Great where a connector exists; no help for an arbitrary web form.</li>
+<li><b>Copy and paste.</b> Fine for a few rows.</li>
+<li><b>A Chrome form filler.</b> Works on the page as you see it, whatever site it is. This is where Fillhand comes in.</li></ul>
+<h2>The honest part: Fillhand does not read Sheets directly</h2>
+<p>Fillhand is a Chrome extension made by the MacAppKit team. It reads Excel (.xlsx) and CSV files, not a live Google Sheet. A direct Google Sheets connection is on the project's list of things not done yet (it would need Google's OAuth approval). So the workflow has one extra step, and it takes ten seconds.</p>
+<h2>Step by step</h2>
+<ol><li>In Google Sheets choose <b>File &rarr; Download &rarr; Microsoft Excel (.xlsx)</b> or <b>Comma-separated values (.csv)</b>. Download the one tab you need if using CSV. Make sure the first row holds headers and every record has its own row.</li>
+<li>Install Fillhand from the Chrome Web Store and open the web form in Chrome.</li>
+<li>Open the side panel and drop the downloaded file in. Check which column is paired with which field; fix mismatches.</li>
+<li>Use the data check. Sheets often hold dates as dates and numbers as formatted text, so check that the date format matches what the form expects, and convert if needed in the panel. Values that are not in a dropdown, empty required cells and duplicate rows are flagged before you send anything.</li>
+<li>Run one row and check the result on the site.</li>
+<li>Run the rest. Each row shows ✓ (went in), ✗ (the page refused it) or ? (needs a look). If you fix the sheet and download again, re-run only the rows that failed.</li></ol>
+<div class="card app"><img src="../img/fillhand.png" alt="" width="64" height="64"><div><b>Fillhand: Excel to Web Form Autofill &amp; Data Entry</b><span class="meta">Chrome extension made by the MacAppKit team. Free 250 rows a month; Pro $8.99/month.</span><br><a class="cta" href="https://chromewebstore.google.com/detail/dohpinjgpccnjgmmhgggolomdmbgnkcf">Add to Chrome (Chrome Web Store)</a></div></div>
+<h2>Tips for sheets that fill forms smoothly</h2>
+<ul><li>Keep one clean "export" tab with only the columns the form needs, and download that tab, not your working one.</li>
+<li>Use a formula column to build values the form wants (for example joining first and last name) before you download. Fillhand can also split or join columns itself, so you can do it either place.</li>
+<li>Add a "Done" column in the sheet by hand from the results export, so next week you only download new rows.</li></ul>
+<h2>Limits you should know about</h2>
+<ul><li>It is a snapshot. The file is a copy of the sheet at download time; later edits in the sheet are not seen.</li>
+<li>No automatic trigger when a row is added. It runs when you press the button (Pro plans can schedule recorded jobs).</li>
+<li>No CAPTCHA solving; the run pauses and notifies you.</li>
+<li>It cannot do anything the web form itself does not allow.</li>
+<li>For a Google Form you own, a pre-filled link or Apps Script may be simpler.</li></ul>
+<h2>What it costs</h2><p>Free: 250 rows from files per month (the free plan needs an internet connection to count them). Pro is $8.99/month, $69/year or $99 once, with no row limit. Team starts at $4.99 per user per month from 3 users. Paid plans are sold through Polar with a 14-day refund.</p>
+<h2>Related guides</h2><p><a href="../autofill-web-form-from-excel-csv/">How to autofill a web form from Excel or CSV</a> · <a href="../copy-spreadsheet-rows-into-web-forms/">Copy spreadsheet rows into web forms</a> · <a href="../bulk-data-entry-website-from-spreadsheet/">Bulk data entry into a website from a spreadsheet</a> · <a href="../form-filler-extensions-compared/">Form filler extensions compared</a></p>
+</main>
+<footer><div class="wrap">MacAppKit Guides · independent tips for small apps · <a href="https://macappkit.com/">macappkit.com</a></div></footer></body></html>
