@@ -32,7 +32,7 @@
 <p><code>{ "session_cap": 5000000, "project_cap": 30000000, "warn_at": 0.8 }</code></p>
 <p>It warns at the level you set (80% by default) and stops Claude cleanly at 100% with a reason. It includes the status line described above and a ledger that survives compaction (see our guide on keeping state across compaction), plus a cleanup guard that nudges Claude to stop leftover dev servers and temp files before saying it is done. It uses only the Python standard library, makes no network calls, and runs on macOS and Linux with Python 3.8 or later. Try it for one session with <code>claude --plugin-dir ~/tools/longhaul</code> and run <code>/hooks</code> to confirm it loaded. Add <code>.longhaul/</code> to your <code>.gitignore</code>.</p>
 <p>Longhaul is pay-what-you-want, from $9. The ledger part is free and MIT-licensed on GitHub.</p>
-<div class="card app"><div><b>Longhaul</b><span class="meta">Claude Code plugin made by the MacAppKit team. Pay what you want, from $9.</span><br><a class="cta" href="https://hoanghoang290393.github.io/longhaul/">See Longhaul</a></div></div>
+<div class="card app"><div><b>Longhaul</b><span class="meta">Claude Code plugin made by the MacAppKit team. Pay what you want, from $9.</span><br><a class="cta" href="https://longhaul.macappkit.com/">See Longhaul</a></div></div>
 <h2>A realistic setup</h2>
 <ul>
 <li>Set a session cap you can afford to lose to a bad loop, and a project cap for the whole task.</li>

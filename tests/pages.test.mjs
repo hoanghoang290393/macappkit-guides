@@ -1,7 +1,7 @@
 // Static checks on every guide: title/description length, canonical, store links valid, own-app disclosure.
 import fs from "node:fs";
 let fail = 0; const dirs = fs.readdirSync("docs").flatMap((d) => fs.existsSync(`docs/${d}/index.html`) ? [d] : /^[a-z]{2}(-[a-z]{2})?$/.test(d) && fs.statSync(`docs/${d}`).isDirectory() ? fs.readdirSync(`docs/${d}`).filter((x) => fs.existsSync(`docs/${d}/${x}/index.html`)).map((x) => `${d}/${x}`) : []);
-const STORE = /^https:\/\/(apps\.apple\.com\/[a-z]{2}\/app\/[a-z0-9-]+\/id\d+|chromewebstore\.google\.com\/detail\/[a-z]{32}|gripemap\.macappkit\.com\/|hoanghoang290393\.github\.io\/(tabsentry|longhaul)\/|macappkit\.com\/(uptend|sweepvault|loadtide|heldup)\/|buy\.polar\.sh\/polar_cl_[A-Za-z0-9]+|download\.macappkit\.com\/[a-z]+\/[A-Za-z]+\.dmg)/;
+const STORE = /^https:\/\/(apps\.apple\.com\/[a-z]{2}\/app\/[a-z0-9-]+\/id\d+|chromewebstore\.google\.com\/detail\/[a-z]{32}|gripemap\.macappkit\.com\/|(tabsentry|longhaul)\.macappkit\.com\/|macappkit\.com\/(uptend|sweepvault|loadtide|heldup)\/|buy\.polar\.sh\/polar_cl_[A-Za-z0-9]+|download\.macappkit\.com\/[a-z]+\/[A-Za-z]+\.dmg)/;
 for (const d of dirs) {
   const h = fs.readFileSync(`docs/${d}/index.html`, "utf8"), e = [];
   const t = h.match(/<title>([^<]*)/)?.[1] || "", ds = h.match(/name="description" content="([^"]*)/)?.[1] || "";
